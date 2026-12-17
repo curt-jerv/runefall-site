@@ -1,0 +1,135 @@
+/* Runefall website v2 (Dec 17 2026): the game's own lettering, stone and tome. Loaded after style.css on every page. */
+@font-face { font-family: "RFCinzel"; src: url("assets/fonts/cinzel-game.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+:root {
+  --gold: #b8915f; --gold-hi: #e9c98a; --gold-text: #d2a862; --title: #e2bf78;
+  --ink: #ddd1b6; --ink-dim: #a99a82;
+  /* the game's Gothic.Lettering: a dark outline round every stroke plus a soft drop */
+  --carve: 0 0 1px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 2px 0 #000, 1px 3px 4px #000c;
+}
+body {
+  font-family: "RFCinzel", "Cinzel", serif; font-weight: 600; font-size: 16.5px; line-height: 1.7; letter-spacing: .02em;
+  background: #060607 url("assets/ui/stone_big.jpg") center top / 760px repeat;
+  background-blend-mode: multiply;
+}
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, #0a0a0bcc, #050506f2 70%); }
+h1, h2, h3, .cinzel, .nav, .btn, .kicker, .tagline, .platforms, .res, .trees span, figcaption, .beast b, footer nav {
+  font-family: "RFCinzel", "Cinzel", serif !important; font-weight: 600;
+}
+h2, h3, .tagline, .btn, .nav a, figcaption { text-shadow: var(--carve); }
+.title h2 { color: var(--title); text-shadow: var(--carve); }
+/* flavour words stay in the book face, like the game's flavour lines */
+.lede, .flavour, .gallery figcaption small, .beast i, .tome .page p { font-family: "Alegreya", Georgia, serif !important; font-style: italic; font-weight: 400; letter-spacing: 0; }
+.stone, .wrap > .panel { background: none; }
+section { position: relative; }
+.nav { background: linear-gradient(#030303f2, #03030300); }
+
+/* ---------- hero: the title screen ---------- */
+.hero { background: #000 url("assets/img/title_bg.jpg") center 35% / cover no-repeat; }
+@media (max-aspect-ratio: 4/5) { .hero { background-image: url("assets/img/title_bg_port.jpg"); background-position: center; } }
+.hero .logo { width: min(900px, 94vw); filter: drop-shadow(0 8px 26px #000); }
+.hero .tagline { font-size: clamp(15px, 2vw, 22px); color: var(--gold-hi); letter-spacing: .18em; }
+.free-line { font-family: "RFCinzel", serif; font-size: clamp(13px, 1.5vw, 17px); letter-spacing: .26em; color: #f1e6cf;
+  text-transform: uppercase; text-shadow: var(--carve); margin: 6px 0 30px; }
+.free-line b { color: var(--gold-hi); font-weight: 600; }
+
+/* ---------- framed panel: the game's kit panel ---------- */
+.kpanel { border: 26px solid transparent; border-image: url("assets/ui/panel.png") 40 fill / 26px stretch; padding: 8px; }
+
+/* ---------- trailer ---------- */
+.trailer { position: relative; aspect-ratio: 16/9; max-width: 1000px; margin: 0 auto; background: #000; box-shadow: 0 20px 60px #000; }
+.trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 1000px; margin: 22px auto 0; }
+.shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; outline: 1px solid #3a2c1c; cursor: zoom-in; filter: brightness(.9); transition: filter .3s; }
+.shots img:hover { filter: brightness(1.05); }
+@media (max-width: 700px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- heroes + skill trees ---------- */
+.classpick { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+.classpick button { all: unset; cursor: pointer; font-family: "RFCinzel", serif; font-size: 17px; letter-spacing: .16em; text-transform: uppercase;
+  color: #cdb68c; text-shadow: var(--carve); height: 56px; min-width: 150px; padding: 0 18px; display: grid; place-items: center;
+  border: 18px solid transparent; border-image: url("assets/ui/btn.png") 30 fill / 18px stretch; transition: filter .2s; }
+.classpick button:hover { filter: brightness(1.2); }
+.classpick button.on { color: #fff2d2; border-image-source: url("assets/ui/btn_down.png"); filter: brightness(1.15) drop-shadow(0 0 10px #d9a54a66); }
+.herobox { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: 26px; align-items: start; }
+@media (max-width: 900px) { .herobox { grid-template-columns: 1fr; } }
+.portrait { position: relative; }
+.portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 16px 50px #000; outline: 1px solid #3b2d1c; }
+.portrait h3 { position: absolute; inset: auto 0 14px 0; margin: 0; text-align: center; font-size: 34px; color: var(--title); letter-spacing: .12em; }
+.heroinfo .res { font-size: 13px; letter-spacing: .25em; color: var(--ink-dim); text-transform: uppercase; }
+.heroinfo p.flavour { font-size: 19px; color: var(--ink); margin: 6px 0 16px; }
+.treetabs { display: flex; gap: 4px; padding-left: 8px; }
+.treetabs button { all: unset; cursor: pointer; font-family: "RFCinzel", serif; font-size: 14px; letter-spacing: .1em; color: #b9a582;
+  text-shadow: var(--carve); padding: 12px 20px 10px; border: 14px solid transparent; border-bottom-width: 6px;
+  border-image: url("assets/ui/tab.png") 22 fill / 14px 14px 6px stretch; margin-bottom: -2px; }
+.treetabs button.on { color: #fff0cf; border-image-source: url("assets/ui/tab_on.png"); }
+.treefield { position: relative; padding: 18px 18px 18px 64px; background: #0b0b0c url("assets/ui/stone_big.jpg") center / 520px;
+  box-shadow: inset 0 0 0 2px #000, inset 0 0 0 3px #5b4528, inset 0 0 60px #000; min-height: 300px; }
+.tree { position: relative; margin: 0 auto; }
+.tree svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.rowlv { position: absolute; left: -56px; width: 46px; text-align: right; font-size: 12px; color: #8c7b5f; text-shadow: var(--carve); }
+.tile { position: absolute; width: 62px; height: 62px; cursor: pointer; background: #333 url("assets/ui/stone_tile.jpg") center / 140px;
+  box-shadow: 0 4px 6px #000a, inset 0 0 0 2px #0c0b0a, inset 3px 3px 0 #ffffff2a, inset -3px -3px 0 #0008, inset 0 0 14px #000a;
+  transition: transform .12s, box-shadow .12s; }
+.tile.passive { border-radius: 50%; }
+.tile i { position: absolute; inset: 9px; background: linear-gradient(160deg, #fbe3a6, #c8933f 55%, #8a5d22);
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; filter: drop-shadow(0 1px 0 #000); }
+.tile:hover, .tile.sel { transform: translateY(-1px); box-shadow: 0 0 0 3px #d8a64d, 0 0 18px #d8a64d88, inset 0 0 0 2px #0c0b0a, inset 3px 3px 0 #ffffff2a, inset -3px -3px 0 #0008; }
+.tree-note { font-family: "Alegreya", serif; font-style: italic; font-weight: 400; font-size: 15px; color: var(--ink-dim); margin-top: 10px; }
+
+/* the skill card: near-black plate like the game's ranks panel */
+.skilltip { position: fixed; z-index: 50; width: min(460px, 94vw); pointer-events: none; opacity: 0; transition: opacity .12s;
+  background: #0b0a09f5; border: 1px solid #000; box-shadow: 0 0 0 1px #6b5130, 0 0 0 3px #000, 0 14px 40px #000; padding: 14px 16px 12px; }
+.skilltip.on { opacity: 1; pointer-events: auto; }
+.skilltip h4 { margin: 0; font-family: "RFCinzel", serif; font-size: 20px; color: var(--gold-hi); text-align: center; text-shadow: var(--carve); letter-spacing: .06em; }
+.skilltip .kind { text-align: center; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #9c8a6a; margin: 2px 0 8px; }
+.skilltip .d { font-family: "Alegreya", serif; font-style: italic; font-weight: 400; color: #cdbf9f; font-size: 16px; line-height: 1.4; margin: 0 0 6px; text-align: center; }
+.skilltip .fx { color: #8fb4ff; font-size: 13.5px; line-height: 1.5; margin: 0 0 8px; }
+.skilltip table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.35; }
+.skilltip th { color: #c9a868; font-weight: 600; text-align: left; padding: 2px 4px; border-bottom: 1px solid #3a2c1a; }
+.skilltip td { color: #ddd3bd; padding: 1px 4px; border-bottom: 1px solid #1c1712; white-space: nowrap; }
+.skilltip .note { font-size: 11px; color: #8a7a60; margin-top: 5px; }
+.skilltip td:first-child, .skilltip th:first-child { color: #9c8a6a; width: 34px; }
+.skilltip .close { display: none; }
+@media (hover: none) { .skilltip .close { display: block; text-align: center; margin-top: 8px; color: #b0985f; font-size: 12px; } }
+
+/* ---------- world map ---------- */
+.worldmap { max-width: 1100px; margin: 0 auto; }
+.worldmap img { width: 100%; cursor: zoom-in; box-shadow: 0 20px 60px #000; }
+
+/* ---------- multiplayer ---------- */
+.mp { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+@media (max-width: 860px) { .mp { grid-template-columns: 1fr; } }
+.mp .kpanel h3 { margin: 2px 0 4px; text-align: center; font-size: 24px; color: var(--title); }
+.mp .kpanel .sub { text-align: center; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #9c8a6a; margin-bottom: 10px; }
+.mp ul { margin: 0; padding: 0 6px 0 22px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.mp .kpanel .sub { color: #b9a37c !important; }
+.mp li { margin: 4px 0; }
+.mp li::marker { content: "\25C6  "; color: #a37b3f; font-size: 11px; }
+.tag { display: inline-block; font-size: 11px; letter-spacing: .18em; color: #e5c37f; border: 1px solid #6b5130; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+
+/* ---------- lightbox ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 90; background: #000e; display: none; place-items: center; cursor: zoom-out; padding: 2vw; }
+.lightbox.on { display: grid; }
+.lightbox img { max-width: 96vw; max-height: 94vh; box-shadow: 0 0 80px #000; }
+
+/* ---------- quest book link band ---------- */
+.bookband { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; align-items: center; }
+.bookband img { width: 100%; filter: drop-shadow(0 18px 40px #000); }
+@media (max-width: 800px) { .bookband { grid-template-columns: 1fr; } }
+
+/* phones: the top bar keeps only the main pages */
+@media (max-width: 760px) {
+  .nav { gap: 12px; padding: 10px 14px; font-size: 11.5px; }
+  .nav .links { gap: 14px; }
+  .nav .links a.pg:not([href="questbook.html"]) { display: none; }
+}
+@media (max-width: 600px) {
+  .classpick { gap: 6px; flex-wrap: nowrap; }
+  .classpick button { min-width: 0; flex: 1; font-size: 13px; letter-spacing: .08em; height: 40px; padding: 0 4px; border-width: 12px; }
+  .treetabs button { font-size: 11px; padding: 10px 8px 8px; }
+  .treefield { padding-left: 52px; min-height: 0; }
+  .rowlv { left: -46px; width: 40px; font-size: 11px; }
+}
+.heroinfo, .portrait { min-width: 0; } .treefield { overflow: hidden; }

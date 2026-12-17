@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quest Book · Runefall</title>
+<meta name="description" content="The Runefall quest tome: the lore of Concoris and the Templar Concord, the first quests, and a hand-inked bestiary of every beast on the island.">
+<meta property="og:title" content="The Quest Book · Runefall">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="assets/fonts/cinzel-game.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="v2.css">
+<style>
+  main { padding: 96px 12px 40px; min-height: 100vh; }
+  .booktitle { text-align: center; margin-bottom: 10px; }
+  .booktitle h1 { margin: 0; font-size: clamp(26px, 4vw, 42px); color: var(--title); text-shadow: var(--carve); letter-spacing: .08em; }
+  .booktitle p { margin: 2px 0 0; font-family: "Alegreya", serif; font-style: italic; font-weight: 400; color: var(--ink-dim); }
+  .book { position: relative; width: min(1500px, 98vw, calc((100vh - 120px) * 1.45)); aspect-ratio: 1648 / 1136; margin: 0 auto; container-type: inline-size; user-select: none; }
+  .book > img.spread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tab { position: absolute; top: 6%; height: 7.4%; display: grid; place-items: center; cursor: pointer;
+    font-family: "RFCinzel", serif; font-size: 1.25cqw; letter-spacing: .08em; color: #f3dcb0; text-shadow: var(--carve); }
+  .tab:hover, .tab.on { color: #fff; filter: drop-shadow(0 0 .5cqw #ffcc77aa); }
+  .page { position: absolute; color: #2b1d10; font-family: "Alegreya", Georgia, serif; font-style: italic; font-weight: 400;
+    font-size: 1.62cqw; line-height: 1.38; overflow: hidden; transition: opacity .22s, transform .22s; }
+  .page.flip { opacity: 0; transform: translateY(.4cqw); }
+  .page.l { left: 16.4%; top: 18.1%; width: 30.6%; height: 63.9%; }
+  .page.r { left: 54.0%; top: 17.8%; width: 31.3%; height: 64.9%; }
+  .page h2 { font-family: "Alegreya", serif; font-style: italic; font-weight: 700; color: #4a170e; text-align: center; margin: 0 0 .1em;
+    font-size: 1.5em; letter-spacing: .01em; text-shadow: none; line-height: 1.15; }
+  .page .act { text-align: center; font-weight: 700; color: #6a2a16; font-size: 1.1em; margin: 0; }
+  .page img.orn { display: block; margin: .15em auto .35em; width: 78%; opacity: .85; }
+  .page img.rule { display: block; margin: .3em auto; width: 34%; opacity: .75; }
+  .page p { margin: 0 0 .55em; text-indent: 1.2em; }
+  .page p.line { text-indent: 0; text-align: center; color: #3d2814; }
+  .page ul { list-style: none; padding: 0; margin: .3em 0 0; }
+  .page li { position: relative; padding-left: 1.3em; margin: 0 0 .4em; }
+  .page li::before { content: ""; position: absolute; left: .25em; top: .5em; width: .45em; height: .45em; transform: rotate(45deg);
+    border: .09em solid #5a2a14; }
+  .page .sketch { display: block; height: 11.5em; max-width: 100%; object-fit: contain; margin: .2em auto .5em; mix-blend-mode: multiply; }
+  .page .nosketch { height: 6em; display: grid; place-items: center; margin: .4em 0 .6em; color: #6b5235; font-size: .9em; }
+  .page .nosketch img { width: 3.4em; opacity: .6; }
+  .page dl { margin: 0; }
+  .page dt { font-weight: 700; color: #4a170e; display: inline; }
+  .page dd { display: inline; margin: 0; }
+  .page dl div { margin: 0 0 .35em; }
+  .page .blank { text-align: center; margin-top: 40%; color: #6b5235; }
+  .pno { position: absolute; bottom: 9.6%; font-size: 1.1cqw; color: #6b4a2a; font-family: "Alegreya", serif; font-style: italic; }
+  .pno.l { left: 31.7%; } .pno.r { left: 69.6%; }
+  .nav-arrow { position: absolute; top: 46%; width: 4.2%; aspect-ratio: 1; cursor: pointer; display: grid; place-items: center;
+    font-size: 2.4cqw; color: #f0d7a4; text-shadow: var(--carve); background: url("assets/ui/well.png") center / contain no-repeat; }
+  .nav-arrow:hover { filter: brightness(1.3); }
+  .nav-arrow.prev { left: 0; } .nav-arrow.next { right: 0; }
+  .nav-arrow[hidden] { display: none; }
+  .hint { text-align: center; color: var(--ink-dim); font-size: 13px; margin-top: 8px; }
+  /* phones: one page at a time */
+  .book.single { width: min(560px, 96vw); aspect-ratio: 636 / 824; }
+  .book.single .page.r { left: 10.7%; top: 5.6%; width: 78.6%; height: 86%; font-size: 4.25cqw; }
+  .book.single .page.l, .book.single .pno.l { display: none; }
+  .book.single .pno.r { left: 47%; bottom: 2.4%; font-size: 3cqw; }
+  .book.single { margin-top: 13vw; }
+  .book.single .tab { top: -10.5cqw; height: 10cqw; font-size: 3.6cqw; width: 30% !important; border-radius: 1.4cqw 1.4cqw 0 0;
+    background: linear-gradient(#a3241b, #5c0d09); box-shadow: inset 0 0 0 1px #d0a05e55, 0 0 0 1px #200403; }
+  .book.single .tab[data-cat="0"] { left: 4% !important; } .book.single .tab[data-cat="1"] { left: 35% !important; } .book.single .tab[data-cat="2"] { left: 66% !important; }
+  .book.single .nav-arrow { width: 11%; font-size: 6cqw; top: auto; bottom: -13%; }
+  .book.single .nav-arrow.prev { left: 22%; } .book.single .nav-arrow.next { right: 22%; }
+  .book.single + .hint { margin-top: 18%; }
+  .tabs1 { display: none; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a href="index.html#top" class="keep"><img class="mark" src="assets/img/icon.png" alt="Runefall"></a>
+  <div class="links">
+    <a href="index.html#trailer">Trailer</a>
+    <a href="index.html#heroes">Heroes</a>
+    <a href="index.html#map">World</a>
+    <a href="index.html#multiplayer">Multiplayer</a>
+    <a class="pg" href="questbook.html">Quest Book</a>
+    <a class="pg" href="items.html">Items</a>
+    <a class="pg" href="crafting.html">Crafting</a>
+    <a class="pg" href="depths.html">Infernal Depths</a>
+    <a href="index.html#play" class="keep">Play</a>
+  </div>
+</header>
+<main>
+  <div class="booktitle"><h1>The Quest Book</h1><p>Turn the pages, or pick a ribbon: Quests, Lore, Bestiary.</p></div>
+  <div class="book" id="book">
+    <img class="spread" id="spread" src="assets/ui/tome_spread.webp" alt="">
+    <div class="tab" data-cat="0" style="left:55.95%;width:9.83%">Quests</div>
+    <div class="tab" data-cat="1" style="left:66.99%;width:10.19%">Lore</div>
+    <div class="tab" data-cat="2" style="left:78.52%;width:9.95%">Bestiary</div>
+    <div class="page l" id="pl"></div><div class="page r" id="pr"></div>
+    <div class="pno l" id="nl"></div><div class="pno r" id="nr"></div>
+    <div class="nav-arrow prev" id="prev" title="Previous page">&#8249;</div>
+    <div class="nav-arrow next" id="next" title="Next page">&#8250;</div>
+  </div>
+  <p class="hint">Arrow keys or a swipe turn the pages too.</p>
+</main>
+<footer>
+  <img src="assets/img/icon.png" alt="">
+  <nav><a href="index.html">Home</a><a href="items.html">Items</a><a href="crafting.html">Crafting</a><a href="depths.html">Infernal Depths</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="presskit.html">Press kit</a></nav>
+  <div>© 2026 Runefall. All rights reserved.</div>
+</footer>
+<script src="data.js"></script>
+<script>
+(function () {
+  const RF = window.RF, book = document.getElementById('book'), spread = document.getElementById('spread');
+  const PL = document.getElementById('pl'), PR = document.getElementById('pr');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ORN = '<img class="orn" src="assets/ui/orn_header.png" alt="">', RULE = '<img class="rule" src="assets/ui/orn_rule.png" alt="">';
+  const RES = { '1': '25%', '2': '40%', '3': '60%' };
+
+  // every entry = a list of blocks; a block never splits, a page fills block by block
+  function entries() {
+    const cats = [[], [], []];
+    let lastAct = '';
+    RF.quests.forEach(q => {
+      const b = [];
+      if (q.act !== lastAct) { b.push('<p class="act">' + esc(q.act) + '</p>'); lastAct = q.act; }
+      b.push('<h2>' + esc(q.title) + '</h2>' + ORN, '<p class="line">' + esc(q.line) + '</p>',
+             '<ul>' + q.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>');
+      cats[0].push(b);
+    });
+    RF.lore.forEach(l => cats[1].push(['<h2>' + esc(l.title) + '</h2>' + ORN].concat(l.paras.map(p => '<p>' + esc(p) + '</p>'))));
+    RF.beasts.forEach(b => {
+      const pic = b.sketch ? '<img class="sketch" src="assets/beasts/' + b.sketch + '.webp" alt="Sketch of the ' + esc(b.name) + '">'
+                           : '<div class="nosketch"><img src="assets/ui/orn_icon.png" alt=""><span>Not yet sketched</span></div>';
+      const acts = (b.acts || '1').split(',').map(a => RES[a.trim()]).filter(Boolean);
+      const rows = [['Found in', b.regions], ['Damage', b.damage], ['Armour', b.armour],
+                    ['Resistance', acts.length ? acts.join(' / ') + ' to all elements' : ''], ['Parts', (b.parts || []).join(', ')]]
+                   .filter(r => r[1]).map(r => '<div><dt>' + r[0] + ':</dt> <dd>' + esc(r[1]) + '</dd></div>').join('');
+      cats[2].push(['<h2>' + esc(b.name) + '</h2>' + RULE + pic + '<dl>' + rows + '</dl>']);
+    });
+    return cats;
+  }
+  const CATS = entries();
+  let pages = [], catStart = [0, 0, 0], at = 0, single = false;
+
+  function paginate() {
+    const meas = (single ? PR : PL);
+    const keepL = PL.innerHTML, keepR = PR.innerHTML;
+    pages = []; catStart = [];
+    CATS.forEach((cat, ci) => {
+      if (!single && pages.length % 2) pages.push('');     // every section opens on a left page
+      catStart[ci] = pages.length;
+      cat.forEach(blocks => {
+        let cur = '';
+        blocks.forEach(bk => {
+          meas.innerHTML = cur + bk;
+          if (cur && meas.scrollHeight > meas.clientHeight + 1) { pages.push(cur); cur = bk; } else cur += bk;
+        });
+        if (cur) pages.push(cur);
+      });
+    });
+    if (!single && pages.length % 2) pages.push('');
+    PL.innerHTML = keepL; PR.innerHTML = keepR;
+  }
+  function show(flip) {
+    const step = single ? 1 : 2;
+    at = Math.max(0, Math.min(at, pages.length - 1)); if (!single) at -= at % 2;
+    const draw = () => {
+      if (single) { PR.innerHTML = pages[at] || ''; document.getElementById('nr').textContent = at + 1; }
+      else {
+        PL.innerHTML = pages[at] || ''; PR.innerHTML = pages[at + 1] || '';
+        document.getElementById('nl').textContent = pages[at] ? at + 1 : '';
+        document.getElementById('nr').textContent = pages[at + 1] ? at + 2 : '';
+      }
+      [PL, PR].forEach(p => p.classList.remove('flip'));
+    };
+    if (flip) { [PL, PR].forEach(p => p.classList.add('flip')); setTimeout(draw, 180); } else draw();
+    document.getElementById('prev').hidden = at <= 0;
+    document.getElementById('next').hidden = at + step >= pages.length;
+    let c = 0; for (let i = 2; i >= 0; i--) if (at + (single ? 0 : 1) >= catStart[i]) { c = i; break; }
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', +t.dataset.cat === c));
+  }
+  const turn = d => { const step = single ? 1 : 2, n = at + d * step; if (n < 0 || n >= pages.length) return; at = n; show(true); };
+  document.getElementById('prev').onclick = () => turn(-1);
+  document.getElementById('next').onclick = () => turn(1);
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => { at = catStart[+t.dataset.cat]; show(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') turn(-1); if (e.key === 'ArrowRight') turn(1); });
+  let tx = null;
+  book.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+  book.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) turn(d < 0 ? 1 : -1); tx = null; });
+
+  function layout() {
+    const s = innerWidth < 760;
+    const first = pages.length ? pages[at] : null;
+    single = s; book.classList.toggle('single', s);
+    spread.src = s ? 'assets/ui/tome_page.webp' : 'assets/ui/tome_spread.webp';
+    paginate();
+    if (first != null) { const i = pages.indexOf(first); at = i >= 0 ? i : 0; }
+    show(false);
+  }
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+  const hash = { '#quests': 0, '#lore': 1, '#bestiary': 2 }[location.hash];
+  if (hash != null) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { at = catStart[hash]; show(false); });
+})();
+</script>
+</body>
+</html>
