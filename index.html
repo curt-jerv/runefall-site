@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runefall — a dark gothic action RPG</title>
+<meta name="claude:search" content="Draft website for Runefall, a dark gothic isometric action RPG. A one-page game site with the title painting and gilded logo, the lore of Concoris on a parchment tome, the three heroes, features, a region concept-art gallery and bestiary sketches. Like a game studio landing page or official game site.">
+<meta name="description" content="Runefall is a dark gothic action RPG. The leyline runestones of Concoris have fallen to corruption. Choose the Ranger, Warrior or Mystic, hunt for loot and break the corruption.">
+<meta property="og:title" content="Runefall — a dark gothic action RPG">
+<meta property="og:description" content="The runes have fallen. Choose your hero, hunt for loot, and break the corruption of Concoris.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="keep"><img class="mark" src="assets/img/icon.png" alt="Runefall"></a>
+  <div class="links">
+    <a href="#lore">Lore</a>
+    <a href="#heroes">Heroes</a>
+    <a href="#regions">Regions</a>
+    <a href="#bestiary">Bestiary</a>
+    <a class="pg" href="items.html">Items</a>
+    <a class="pg" href="crafting.html">Crafting</a>
+    <a class="pg" href="depths.html">Infernal Depths</a>
+    <a href="#play" class="keep">Play</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="mist"></div>
+    <div class="hero-inner">
+      <img class="logo" src="assets/img/logo.png" alt="Runefall">
+      <p class="tagline">The runes have fallen. The dark has risen.</p>
+      <p class="lede">A gothic action RPG of cold moonlight, ruined fortresses and hard-won loot. The leyline runestones of Concoris
+        have turned against the land. Take up bow, blade or staff and break the corruption.</p>
+      <div>
+        <!-- DRAFT: confirm the Play link is the live listing before publishing -->
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.sol.Runefall" rel="noopener">Google Play<small>Android</small></a>
+        <!-- DRAFT: becomes the Steam store link once the Coming Soon page is live -->
+        <a class="btn soon" aria-disabled="true">Wishlist on Steam<small>Coming soon</small></a>
+      </div>
+      <p class="platforms">Android &nbsp;·&nbsp; PC (Steam) coming</p>
+    </div>
+  </section>
+
+  <section id="lore" class="stone">
+    <div class="wrap">
+      <div class="title reveal"><div class="kicker">From the tome</div><h2>The Fall of Concoris</h2><div class="rule"></div></div>
+      <div class="tome reveal">
+        <div class="page">
+          <h3>Concoris Island</h3>
+          <p class="drop">The forgotten island of Concoris was once the heart of the Templar Concord, raised where a great convergence
+            of magical leylines runs beneath the earth. In the War of the Empires the island was abandoned, as greater powers
+            turned toward greater lands.</p>
+          <p>With the Concord gone, its fortresses and settlements fell slowly into ruin. Today only scattered remnants remain —
+            and a small coastal village called Mistfall.</p>
+        </div>
+        <div class="page">
+          <h3>Runefall</h3>
+          <p>Runefall was the cataclysm that shattered the Templar Concord. It began when the seal on the Demon Hold was broken,
+            and the forces within spilled into the world.</p>
+          <p>The corruption spread along the leylines. The runestones the Concord had raised to keep the balance were overwhelmed;
+            their runes twisted, and what was built to preserve the natural order now spreads the very corruption it was meant to contain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="heroes">
+    <div class="wrap">
+      <div class="title reveal"><div class="kicker">Choose your path</div><h2>Three Heroes, Nine Paths</h2><div class="rule"></div></div>
+      <div class="heroes">
+        <article class="panel reveal" style="--glow:#3c8a4f44; --tilt:-8deg">
+          <div class="weapon"><img src="assets/img/ranger_weapon.png" alt="A dark recurve bow set with a green gem"></div>
+          <h3>Ranger</h3><div class="res">Bow &amp; crossbow · Stamina</div>
+          <p>Death from the treeline. Volleys, traps and a hunter's patience — strike from range and never let the pack close in.</p>
+          <div class="trees"><span>Marksman</span><span>Hunter</span><span>Survivalist</span></div>
+        </article>
+        <article class="panel reveal" style="--glow:#b3302a44">
+          <div class="weapon"><img src="assets/img/warrior_weapon.png" alt="A long steel sword"></div>
+          <h3>Warrior</h3><div class="res">Steel &amp; shield · Rage</div>
+          <p>Plate, steel and fury. Hold the line behind a shield, cleave through a horde, or call down the judgment of the Concord.</p>
+          <div class="trees"><span>Defender</span><span>Berserker</span><span>Templar</span></div>
+        </article>
+        <article class="panel reveal" style="--glow:#3fae7a44; --tilt:6deg">
+          <div class="weapon"><img src="assets/img/mystic_weapon.png" alt="A carved black staff crowned with a jade crystal"></div>
+          <h3>Mystic</h3><div class="res">Staff &amp; wand · Mana</div>
+          <p>Fire, frost, storm and soul. Bend the broken leylines to your will — or bargain with the dead who walk them.</p>
+          <div class="trees"><span>Elementalist</span><span>Djinn</span><span>Necromancer</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="stone">
+    <div class="wrap">
+      <div class="title reveal"><div class="kicker">The hunt</div><h2>Blood, Loot &amp; Ruin</h2><div class="rule"></div></div>
+      <div class="features">
+        <div class="feat reveal"><h3><a href="items.html">Loot worth the blood</a></h3><p>Magic, rare, set and unique gear, every piece graded from Worn to Perfect. The item you need is always one more kill away.</p></div>
+        <div class="feat reveal"><h3>Nine skill trees</h3><p>Ninety skills and passives, three trees per hero. Spend your points, find your build, then break it and find another.</p></div>
+        <div class="feat reveal"><h3><a href="crafting.html">Monster crafting</a></h3><p>Cut parts from what you kill, grade them up and brew them into stones in the witch's cauldron. Gemstones too.</p></div>
+        <div class="feat reveal"><h3><a href="depths.html">The Infernal Depths</a></h3><p>An endless descent beneath the Demon Hold: choose one of three portals every floor, face a Guardian every fifth, and Ascend before the Depths take your loot.</p></div>
+        <div class="feat reveal"><h3>Dark pacts</h3><p>Trade your life and safety for power. The pacts are generous right up until you die.</p></div>
+        <div class="feat reveal"><h3>A world that fights back</h3><p>Packs that hunt together, champions and elites, and great beasts that have ruled their lairs for a hundred years.</p></div>
+        <div class="feat reveal"><h3>Weapon sets I &amp; II</h3><p>Carry two loadouts and swap mid-fight — bow to blade, staff to wand — as the battle turns.</p></div>
+        <div class="feat reveal"><h3>The bestiary tome</h3><p>Every first kill earns a page, inked by hand. Learn what hunts you before it learns you.</p></div>
+        <div class="feat reveal"><h3>Built for touch and mouse</h3><p>Tap, hold and swipe on a phone, or click to move and fight on PC. The same dark world either way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regions">
+    <div class="wrap">
+      <div class="title reveal"><div class="kicker">Concoris</div><h2>An Island Gone Dark</h2><div class="rule"></div></div>
+      <div class="gallery">
+        <figure class="wide reveal"><img src="assets/art/dark_forest_2.jpg" alt="Rain on a muddy trail through huge mossy trees" loading="lazy"><figcaption>The Dark Woods<small>Where the wolves no longer fear fire.</small></figcaption></figure>
+        <figure class="wide reveal"><img src="assets/art/highward.jpg" alt="A fortress hanging off a cliff above a waterfall" loading="lazy"><figcaption>Highward<small>The last fortress of the Concord, hanging over the void.</small></figcaption></figure>
+        <figure class="reveal"><img src="assets/art/highward_hall.jpg" alt="A vast gothic hall with statues and red banners" loading="lazy"><figcaption>The Halls of Highward</figcaption></figure>
+        <figure class="reveal"><img src="assets/art/cursed_cemetery.jpg" alt="Mausoleums and iron fences under a dead tree" loading="lazy"><figcaption>Cursed Cemetery</figcaption></figure>
+        <figure class="reveal"><img src="assets/art/lakeside_ruins.jpg" alt="Overgrown stone ruins by a dark lake" loading="lazy"><figcaption>Lakeside Ruins</figcaption></figure>
+        <figure class="reveal"><img src="assets/art/barren_highlands.jpg" alt="Rocky cliffs and dry orange grass" loading="lazy"><figcaption>Barren Highlands</figcaption></figure>
+        <figure class="reveal"><img src="assets/art/crossroads.jpg" alt="Cracked dirt paths through golden grass" loading="lazy"><figcaption>Withered Crossroads</figcaption></figure>
+        <figure class="reveal"><img src="assets/art/flooded_depths.jpg" alt="Ruined arches over mossy water" loading="lazy"><figcaption>Flooded Depths</figcaption></figure>
+      </div>
+      <p class="note">Concept art. Also waiting: Frosthold, Redridge Canyon, the Mountain Depths, the Shadow Keep and more.</p>
+    </div>
+  </section>
+
+  <section id="bestiary" class="bestiary">
+    <div class="wrap">
+      <div class="title reveal"><div class="kicker">Pages from the tome</div><h2>What Hunts You</h2><div class="rule" style="filter:brightness(.6)"></div></div>
+      <div class="beasts">
+        <div class="beast reveal"><img src="assets/beasts/minotaur.webp" alt="Minotaur sketch" loading="lazy"><b>Minotaur</b><i>Two axes, no mercy.</i></div>
+        <div class="beast reveal"><img src="assets/beasts/boneknight.webp" alt="Bone Knight sketch" loading="lazy"><b>Bone Knight</b><i>It still remembers its oath.</i></div>
+        <div class="beast reveal"><img src="assets/beasts/windigo.webp" alt="Windigo sketch" loading="lazy"><b>Windigo</b><i>Hunger in the snow.</i></div>
+        <div class="beast reveal"><img src="assets/beasts/troll.webp" alt="Troll sketch" loading="lazy"><b>Troll</b><i>Slow to anger. Slower to die.</i></div>
+        <div class="beast reveal"><img src="assets/beasts/hellhound.webp" alt="Hellhound sketch" loading="lazy"><b>Hellhound</b><i>Hunts in threes.</i></div>
+        <div class="beast reveal"><img src="assets/beasts/treant.webp" alt="Treant sketch" loading="lazy"><b>Treant</b><i>The woods remember.</i></div>
+        <div class="beast reveal"><img src="assets/beasts/skeletonbrute.webp" alt="Skeleton Brute sketch" loading="lazy"><b>Skeleton Brute</b><i>Bones of a giant.</i></div>
+        <div class="beast reveal"><img src="assets/beasts/hookbeak.webp" alt="Hookbeak sketch" loading="lazy"><b>Hookbeak</b><i>Watch the sky.</i></div>
+      </div>
+      <p class="bosses reveal">And waiting in the deep places: <b>the Kraken</b>, <b>the Leviathan</b>, <b>the Molten Colossus</b>,
+        <b>the Mountain Judges</b>, <b>the Runeheart Construct</b>, <b>the Brood Mother</b> and <b>the Crater Dragon</b>.</p>
+    </div>
+  </section>
+
+  <section id="media" class="stone">
+    <div class="wrap">
+      <div class="title reveal"><div class="kicker">See it</div><h2>Trailer &amp; Screenshots</h2><div class="rule"></div></div>
+      <div class="media reveal">
+        <div class="slot"><span><div class="play"></div>Trailer coming</span></div>
+        <div class="slots">
+          <div class="slot" style="background-image:url('assets/art/cursed_cemetery.jpg')"><span>Screenshots coming</span></div>
+          <div class="slot" style="background-image:url('assets/art/dark_forest_2.jpg')"><span>Screenshots coming</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="play" class="cta">
+    <div class="wrap">
+      <div class="title reveal"><h2>Answer the Call</h2><div class="rule"></div></div>
+      <p class="reveal">Mistfall is the last light on Concoris. The runestones are waiting.</p>
+      <div class="reveal">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.sol.Runefall" rel="noopener">Google Play<small>Android</small></a>
+        <a class="btn soon" aria-disabled="true">Wishlist on Steam<small>Coming soon</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/img/icon.png" alt="">
+  <nav><a href="items.html">Items</a><a href="crafting.html">Crafting</a><a href="depths.html">Infernal Depths</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="presskit.html">Press kit</a></nav>
+  <div>© 2026 Runefall. All rights reserved.</div>
+</footer>
+
+<script>
+  // fade sections in as they scroll into view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
