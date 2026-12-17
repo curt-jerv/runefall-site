@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/img/og.jpg">
 <meta name="theme-color" content="#07080a">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cinzel-game.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="v2.css">
 </head>
@@ -21,8 +21,9 @@
     <a href="index.html#trailer">Trailer</a>
     <a href="index.html#heroes">Heroes</a>
     <a href="index.html#map">World</a>
+    <a href="index.html#runestones">Runestones</a>
+    <a href="index.html#bestiary">Bestiary</a>
     <a href="index.html#multiplayer">Multiplayer</a>
-    <a class="pg" href="questbook.html">Quest Book</a>
     <a class="pg" href="items.html">Items</a>
     <a class="pg" href="crafting.html">Crafting</a>
     <a class="pg" href="depths.html">Infernal Depths</a>
@@ -35,34 +36,44 @@
       <div class="kicker">The endgame</div>
       <h1>The Infernal Depths</h1>
       <div class="rule"></div>
-      <p class="lede">Twenty floors at a time, down through fire. Choose your portals, carry your boons, and Ascend before the Depths take it all.</p>
+      <p class="lede">A roguelike endgame. Every run, build your power with Resonate boons, choose your Infernal Trials, and Ascend before the Depths take it all.</p>
     </div>
   </section>
 
   <section class="stone">
     <div class="wrap">
-      <div class="title reveal"><div class="kicker">Beneath the Demon Hold</div><h2>Where the Seal Broke</h2><div class="rule"></div></div>
+      <div class="title reveal"><div class="kicker">The endgame</div><h2>A Roguelike Descent</h2><div class="rule"></div></div>
       <div class="two reveal">
-        <div><p class="drop">Beat the Wraith Lord in the Demon Hold, set the three runestones on their altars, and the red portal past the
-          chasm opens on the Infernal Depths: an endless descent through floors of scorched stone over rivers of lava.</p>
-          <p>Each <b>expedition</b> is twenty floors. Every floor runs from the top of the screen down toward you, deeper and hotter, to a
-          court where the floor's elite pack stands guard. There is no way back up and no town portal. You go down, or you die.</p></div>
+        <div><p class="drop">Beat the Wraith Lord, set the three runestones on their altars in the Demon Hold, and a red portal opens on the
+          <b>Infernal Depths</b>: an endless descent through fire, played in <b>runs</b>.</p>
+          <p>Every run is different. You build your hero's power as you go with <b>Resonate boons</b>, you choose your road floor by floor
+          through <b>Infernal Trials</b> that change how each fight plays, and every fifth floor a Guardian tests the build you made.
+          Then you decide: <b>Ascend</b> and keep your loot, or push deeper and risk it all. There is no way back up and no town portal.
+          Die, and the run is over and everything you found on it is gone.</p></div>
         <ul class="facts">
-          <li><b>20</b><span>floors an expedition</span></li>
-          <li><b>3</b><span>portals at the end of each floor</span></li>
-          <li><b>5</b><span>floors to each Guardian</span></li>
+          <li><b>20</b><span>floors a run</span></li>
+          <li><b>3</b><span>Infernal Trials to choose from each floor</span></li>
+          <li><b>3</b><span>Resonate boons offered by every runestone</span></li>
           <li><b>∞</b><span>no floor is the last</span></li>
         </ul>
+      </div>
+      <div class="loop reveal">
+        <div><b>Descend</b><span>Fight down each floor to its end.</span></div><i>›</i>
+        <div><b>Resonate</b><span>Wake runestones, stack boons.</span></div><i>›</i>
+        <div><b>Choose a Trial</b><span>Pick one of three portals.</span></div><i>›</i>
+        <div><b>Face the Guardian</b><span>Every fifth floor.</span></div><i>›</i>
+        <div><b>Ascend or go deeper</b><span>Bank your loot, or risk it.</span></div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="title reveal"><div class="kicker">Choose your road</div><h2>Three Portals, Three Fates</h2><div class="rule"></div></div>
+      <div class="title reveal"><div class="kicker">Choose your road</div><h2>The Infernal Trials</h2><div class="rule"></div></div>
       <p class="intro reveal">At the end of every ordinary floor three causeways fan out over the lava to three portals. Each leads to a
-        different room of the next floor, and each burns in the colour of its <b>Infernal modifier</b>. The modifier hardens that
-        room's demons only. Clear the room and its reward stays with you for the whole run.</p>
+        different room of the next floor, and each burns in the colour of its <b>Infernal Trial</b>. A trial changes how that room fights:
+        lightning storms, poison pools, spectral demons your blows pass through, packs half as large again. Beat the room and its reward
+        stays with you for the rest of the run, so the road you pick shapes your build.</p>
       <div class="portals"><div class="portal reveal" style="--pc:#8cbcff"><div class="ring"></div><h4>Storm of Ruin</h4>
   <p><b>The room:</b> Enemies strike with lightning, and storm bolts fall around you.</p><p><b>Clear it:</b> Lightning absorption: 15% of lightning damage taken heals you for the rest of the run.</p></div><div class="portal reveal" style="--pc:#cdeef6"><div class="ring"></div><h4>Frozen Depths</h4>
   <p><b>The room:</b> Enemies&#x27; blows are cold and chill you; their deaths can freeze you.</p><p><b>Clear it:</b> +20% cold resistance for the rest of the run.</p></div><div class="portal reveal" style="--pc:#9aa64c"><div class="ring"></div><h4>Plague of Decay</h4>
@@ -84,7 +95,7 @@
       <div class="two reveal">
         <div><p>On floors 5, 10, 15 and 20 a demon lord waits in a great arena, on a pentagram of blood. The floor before it has only one
           causeway, to the Guardian's red portal.</p>
-          <p><b>Every modifier you chose on the way piles onto the Guardian.</b> Take the storm, the iron and the surge on floors 2 to 4,
+          <p><b>Every trial you chose on the way piles onto the Guardian.</b> Take the storm, the iron and the surge on floors 2 to 4,
           and the lord of floor 5 throws lightning, wears heavy armour and hits a quarter harder. Choose your road knowing it.</p>
           <p>Every Guardian after the first stands stronger than the last, and past floor 20 they come round again, stronger each time.</p></div>
         <ul class="lords">
@@ -117,8 +128,8 @@
 
   <section>
     <div class="wrap">
-      <div class="title reveal"><div class="kicker">Resonate Runestones</div><h2>Power Has a Price</h2><div class="rule"></div></div>
-      <p class="intro reveal">Three corrupted runestones stand on every ordinary floor. Touch one and it offers three boons: pick one.
+      <div class="title reveal"><div class="kicker">Build your run</div><h2>Resonate Boons</h2><div class="rule"></div></div>
+      <p class="intro reveal">Your run's build comes from the Resonate Runestones. Three stand on every ordinary floor. Touch one and it offers three boons: pick one.
         Boons stack, they roll as <b>Common</b>, <b>Rare</b> (×1.5) or <b>Epic</b> (×2), and every stack adds +15% magic find.
         Three stacks of one family wake its set bonus. But each stone you wake calls a pack of enraged demons, and makes every demon
         in the Depths stronger for the rest of the run.</p>
@@ -138,7 +149,7 @@
           <ol class="layers"><li><b>Depth.</b> Every floor raises the demons' level, and past floor 20 their life and damage climb
             again on every floor, without end. Magic find climbs with depth on its own.</li>
             <li><b>Boons.</b> Every Resonate Runestone you wake makes the demons tougher.</li>
-            <li><b>Infernal modifiers.</b> The roads you choose, and the Guardians that carry them.</li></ol></div>
+            <li><b>Infernal Trials.</b> The roads you choose, and the Guardians that carry them.</li></ol></div>
         <table class="depth"><thead><tr><th>Floor</th><th>Magic find</th><th>Demon life</th><th>Demon damage</th></tr></thead>
           <tbody><tr><td>10</td><td>+20%</td><td>×1</td><td>×1</td></tr><tr><td>20</td><td>+40%</td><td>×1</td><td>×1</td></tr><tr><td>30</td><td>+60%</td><td>×1.97</td><td>×1.55</td></tr><tr><td>40</td><td>+80%</td><td>×3.87</td><td>×2.41</td></tr><tr><td>50</td><td>+100%</td><td>×7.61</td><td>×3.75</td></tr><tr><td>60</td><td>+120%</td><td>×14.97</td><td>×5.82</td></tr></tbody></table>
       </div>
@@ -149,9 +160,8 @@
   <section>
     <div class="wrap">
       <div class="title reveal"><div class="kicker">Found only below</div><h2>Relics</h2><div class="rule"></div></div>
-      <p class="intro reveal">Relics are found only in the Depths: a Guardian drops one one time in twenty, an elite far more rarely.
-        A relic hangs at your hip in its own slot and rebuilds one of your skills into something new. There are 59 of them.</p>
-      <div class="relics"><div class="relic reveal"><h4>Warden&#x27;s Lantern</h4><div class="rcls">Warrior relic · Reliquary Lantern</div><p>Smite becomes Righteous Hammer: five hammers leave your hand and spiral outward around you, striking everything they pass through.</p></div><div class="relic reveal"><h4>Crusader&#x27;s Cross</h4><div class="rcls">Warrior relic · Iron Cross</div><p>Shield Throw becomes Orbiting Aegis: your shield circles you for 5 seconds, striking everything that comes close.</p></div><div class="relic reveal"><h4>Fletcher&#x27;s Bone Case</h4><div class="rcls">Ranger relic · Bone Arrow Case</div><p>Multi Shot becomes Arrow Fan: twice the arrows (ten) loosed in one wide fan.</p></div><div class="relic reveal"><h4>Raven Feather Bundle</h4><div class="rcls">Ranger relic · Feather Bundle</div><p>Rain of Arrows becomes Ring of Thorns: arrows fall in a ring around you that follows you for 4 seconds.</p></div><div class="relic reveal"><h4>Arcane Orb</h4><div class="rcls">Mystic relic · Caged Orb</div><p>Hailstone becomes Frozen Orb: a slow orb that sprays ice shards all around as it travels.</p></div><div class="relic reveal"><h4>Ember Censer</h4><div class="rcls">Mystic relic · Hanging Censer</div><p>Meteor becomes Starfall: five smaller meteors rain across the area.</p></div></div>
+      <p class="intro reveal">The Depths hide the rarest treasure of all: 59 unique relics, each rebuilding one of your skills into something new.
+        <a href="items.html#relics">See every relic on the Items page.</a></p>
     </div>
   </section>
 
