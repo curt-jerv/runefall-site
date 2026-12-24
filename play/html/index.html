@@ -1,0 +1,973 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="css/shell.css"></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Runefall</title>
+<link rel="preload" href="fonts/cinzel.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/alegreya.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/alegreya-italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body style="background:#0a0806;">
+<div id="errbox" style="display:none;position:fixed;inset:0;z-index:999;background:#1a0505;color:#ffb4b4;font:12px/1.5 monospace;padding:16px;overflow:auto;white-space:pre-wrap;"></div>
+<div id="witchOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader"><h2>The Witch</h2><div id="witchClose" class="closeBtn">X</div></div>
+    <div style="display:flex; gap:6px; margin-bottom:10px;"><div id="witchTabCauldron" class="invTab">Cauldron</div><div id="witchTabCombine" class="invTab active">Combine</div><div id="witchTabShop" class="invTab">Shop</div><div id="witchTabSell" class="invTab">Sell</div><div id="witchTabRecipes" class="invTab">Recipes</div></div>
+    <div id="witchBody"></div>
+  </div>
+</div>
+<div id="partPickOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader"><h2>Socket a Part</h2><div id="partPickClose" class="closeBtn">X</div></div>
+    <div id="partPickList"></div>
+  </div>
+</div>
+
+<script>
+window.onerror = function(msg, src, line, col, err){
+  var b = document.getElementById('errbox');
+  b.style.display = 'block';
+  b.textContent = 'Error: ' + msg + '\nLine ' + line + ':' + col + '\n' + (err && err.stack ? err.stack : '');
+};
+</script>
+<div id="wrap">
+<canvas id="game"></canvas>
+<div id="moodVig"></div><div id="moodGrain"></div>
+
+<div id="bossBar"><div id="bossName"></div><div class="bossTrack"><div id="bossFill"></div><span id="bossNum"></span></div></div>
+<div id="topWrap">
+<div id="topStrip">
+  <div id="bars">
+    <span id="hudLevel">Lv. 1</span>
+    <div class="hbar"><div id="hpfill" class="hfill fill-hp"></div><div id="iafill"></div><span class="hlab">HP</span><span id="hpnum" class="hnum"></span></div>
+    <div class="hbar" id="resRow"><div id="mpfill" class="hfill fill-mp"></div><div id="mpres"></div><span id="resLabel" class="hlab">MP</span><span id="mpnum" class="hnum"></span></div>
+    <div class="hbar"><div id="xpfill" class="hfill xp-fill" style="width:0%"></div><span class="hlab">XP</span><span id="xpnum" class="hnum"></span></div>
+  </div>
+  <div id="zonePlaque"><span id="zoneText"></span></div>
+</div>
+<div id="subHud">
+    <div id="soulsWrap">
+  <div class="soulIcon"><svg viewBox="0 0 24 24"><path d="M12 2 C17 2 20 6 20 11 C20 14 18 16.5 18 19 L18 22 L6 22 L6 19 C6 16.5 4 14 4 11 C4 6 7 2 12 2 Z" fill="currentColor" opacity="0.85"></path><circle cx="9" cy="11" r="1.8" fill="#17130f"></circle><circle cx="15" cy="11" r="1.8" fill="#17130f"></circle></svg></div>
+  <span id="soulsNum">0</span>/<span id="soulsMax">50</span>
+</div>
+</div>
+<div id="buffBar"></div>
+<div id="buffTip"></div>
+</div>
+
+<!-- v489: bottom HUD dock -- life globe, menu buttons + XP, resource globe (Diablo style); the old top bars stay hidden but are still updated -->
+<div id="hudDock">
+  <div class="globe" id="hpGlobe"><div class="gfill" id="hpGlobeFill"></div><div class="gice" id="hpGlobeIce"></div><div class="gshine"></div><span class="gnum" id="hpGlobeNum"></span><span class="gia" id="hpGlobeIa"></span></div>
+  <div id="dockMid">
+    <div id="topBtns">
+    <div id="goldPlaque" style="display:none !important;"><span id="goldNum">0</span>g</div>
+    <span class="tbSpacer"></span>
+    <div id="bagBtn">INV<div id="bagBadge">!</div></div>
+    <div id="skillsBtn">TREE<div id="skillsBadge">!</div></div>
+    <div id="questBtn">QUEST<div id="questBadge">!</div></div>
+    <div id="menuBtn">MENU</div>
+    <div id="mapBtn" title="Region Map">MAP</div>
+    <div id="tpBtn" title="Town Portal"><span class="tpOrb"></span></div>
+  </div>
+    <div id="dockXp"><div id="dockXpFill"></div><span id="dockXpTxt"></span></div>
+  </div>
+  <div class="globe" id="resGlobe"><div class="gfill" id="resGlobeFill"></div><div class="gres" id="resGlobeRes"></div><div class="gshine"></div><span class="gnum" id="resGlobeNum"></span></div>
+</div>
+
+<div id="portalChoice">
+  <div id="btnPortalNext" class="plaque portalBtn primary">Continue to Next Level</div>
+  <div id="btnPortalTown" class="plaque portalBtn secondary">Return to Mistfall</div>
+</div>
+
+<div id="msg"></div>
+<div id="partToast"></div>
+<div id="boltBtn"><span class="bbIcon">🔱</span><span class="bbTxt">THROW DRAGON BOLT</span></div>
+<div id="bigMsg"><div class="bmTitle"></div><div class="bmRule"></div><div class="bmSub"></div></div>
+
+<div id="joyzone"></div>
+<div id="joybase"><div id="joyknob"></div></div>
+<div id="aimzone"></div><div id="aimhint">AIM</div>
+<div id="aimbase"><div id="aimknob"></div></div>
+
+<!-- v74: the generalized active-skill loadout cluster -- Strike ("main"),
+     the permanent Dodge button, and the 3 assignable slot buttons (1/2/3)
+     fanned around Strike. Kept as its own absolutely-positioned group,
+     separate from the #buttons flex tray below (which now only holds
+     LEGACY per-skill buttons not currently claimed by one of these 4 slots
+     -- see updateSkillSlotButtonsUI). -->
+<div id="actionCluster">
+  <div id="btnAttack" class="actbtn"><span class="lbl">STRIKE</span><div class="slotIcon"></div><div class="cd"></div></div>
+  <div id="btnDodge" class="actbtn"><span class="lbl">DODGE</span><div class="cd"></div></div>
+  <div id="btnPotion" class="actbtn"><span class="ico">&#129514;</span><b class="cnt">0</b><div class="cd"></div></div>
+  <!-- v86: small circular interact button, stacked directly above Dodge --
+       see .interactBtn's CSS comment above for why this replaced the old
+       wide bottom-center bar. -->
+  <div id="btnInteract" class="plaque interactBtn" style="display:none;"><span id="interactLbl">?</span></div>
+  <div id="btnSlot3" class="actbtn skillSlotBtn slotEmpty" data-slot="slot3"><div class="slotIcon"></div><div class="cd"></div></div>
+  <div id="btnSlot2" class="actbtn skillSlotBtn slotEmpty" data-slot="slot2"><div class="slotIcon"></div><div class="cd"></div></div>
+  <div id="btnSlot1" class="actbtn skillSlotBtn slotEmpty" data-slot="slot1"><div class="slotIcon"></div><div class="cd"></div></div>
+</div>
+
+<div id="buttons">
+  <div id="btnSlam" class="actbtn"><span class="lbl">SLAM</span><div class="cd"></div></div>
+  <div id="btnThrow" class="actbtn"><span class="lbl">THROW</span><div class="cd"></div></div>
+  <div id="btnGuardian" class="actbtn"><span class="lbl">JUGG</span><div class="cd"></div></div>
+  <div id="btnWhirlwind" class="actbtn"><span class="lbl">WHIRL</span><div class="cd"></div></div>
+  <div id="btnBattlecry" class="actbtn"><span class="lbl">BATTLECRY</span><div class="cd"></div></div>
+  <div id="btnAssault" class="actbtn"><span class="lbl">RAGE</span><div class="cd"></div></div>
+  <div id="btnStance" class="actbtn"><span class="lbl">STANCE</span></div>
+  <div id="btnRally" class="actbtn"><span class="lbl">RALLY</span><div class="cd"></div></div>
+  <div id="btnTrap" class="actbtn"><span class="lbl">TRAP</span><div class="cd"></div></div>
+  <div id="btnShadowStep" class="actbtn"><span class="lbl">SHADOW</span><div class="cd"></div></div>
+  <div id="btnVanish" class="actbtn"><span class="lbl">VANISH</span><div class="cd"></div></div>
+  <div id="btnRapidShot" class="actbtn"><span class="lbl">RAPID</span><div class="cd"></div></div>
+  <div id="btnCripplingShot" class="actbtn"><span class="lbl">CRIPPLE</span><div class="cd"></div></div>
+  <div id="btnStunShot" class="actbtn"><span class="lbl">STUN</span><div class="cd"></div></div>
+  <div id="btnPackTactics" class="actbtn"><span class="lbl">AMBUSH</span><div class="cd"></div></div>
+  <div id="btnFieldDress" class="actbtn"><span class="lbl">DRESS</span><div class="cd"></div></div>
+  <div id="btnRainOfArrows" class="actbtn"><span class="lbl">RAIN</span><div class="cd"></div></div>
+  <div id="btnRecall" class="actbtn"><span class="lbl">RECALL</span><div class="cd"></div></div>
+</div>
+
+<div id="skillTreeOverlay" class="modalOverlay fsOverlay">
+  <div class="modalCard plaque treeCard">
+    <div class="invHeader">
+      <h2>Skill Tree</h2>
+      <div id="treeClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub" id="treePointsText">0 points available</p>
+    <div class="masteryInfo" id="masteryInfo"></div>
+    <div class="treeTabs" id="treeTabs"></div>
+    <div class="treeCols" id="treeCols"></div>
+  </div>
+</div>
+
+<div id="skillNodePopupOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard" id="skillNodePopupCard">
+    <div class="invHeader">
+      <h2 id="skillNodePopupName" style="flex:1;">Skill</h2>
+      <div id="skillNodePopupClose" class="closeBtn">X</div>
+    </div>
+    <div class="skillNodePopupIcon" id="skillNodePopupIcon"></div>
+    <div id="skillNodePopupDesc"></div>
+    <div id="skillNodePopupEffect"></div>
+    <div id="skillNodePopupReq"></div>
+    <button id="skillNodePopupAllocate" type="button">Allocate</button>
+    <button id="skillNodePopupAssign" type="button">Assign to Button</button>
+    <!-- v76: Elemental Polarity-only -- assigns its 2 virtual skills (Fireball/
+         Ice Bolt) individually, since the node itself isn't triggerable (see
+         openSkillNodePopup's elementalPolarity special-case). -->
+    <button id="skillNodePopupAssignFireball" type="button" style="display:none; margin-top:8px;">Assign Fireball</button>
+    <button id="skillNodePopupAssignIceBolt" type="button" style="display:none; margin-top:8px;">Assign Ice Bolt</button>
+  </div>
+</div>
+
+<!-- v74: sub-menu opened by the skill-info popup's Assign button (active
+     skills, rank >= 1, only). Lets the player pick which of the 4 assignable
+     buttons (Main/1/2/3 -- never Dodge, which is fixed) the skill goes to. -->
+<div id="skillAssignOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard" style="max-width:280px; text-align:center;">
+    <h2 style="margin-bottom:2px;">Assign To&hellip;</h2>
+    <p class="modalSub" id="skillAssignSub">Choose a button</p>
+    <div class="skillChoices">
+      <button id="skillAssignMain" class="skillChoice" style="justify-content:center;"><div class="schName">Main (Strike)<span class="skillAssignCurrent" id="skillAssignMainCur"></span></div></button>
+      <button id="skillAssignSlot1" class="skillChoice" style="justify-content:center;"><div class="schName">Slot 1<span class="skillAssignCurrent" id="skillAssignSlot1Cur"></span></div></button>
+      <button id="skillAssignSlot2" class="skillChoice" style="justify-content:center;"><div class="schName">Slot 2<span class="skillAssignCurrent" id="skillAssignSlot2Cur"></span></div></button>
+      <button id="skillAssignSlot3" class="skillChoice" style="justify-content:center;"><div class="schName">Slot 3<span class="skillAssignCurrent" id="skillAssignSlot3Cur"></span></div></button>
+    </div>
+    <div id="skillAssignCancel" class="closeBtn" style="margin:14px auto 0; width:auto; padding:8px 22px; border-radius:8px;">Cancel</div>
+  </div>
+</div>
+
+<div id="invOverlay" class="modalOverlay fsOverlay">
+  <div class="modalCard plaque invCard invCardWide">
+    <div class="invHeader">
+      <h2>Inventory</h2>
+      <div id="invGold" class="invGold">0 gold</div>
+      <div id="invClose" class="closeBtn">X</div>
+    </div>
+    <div class="invColL">
+    <div id="invClassHeader" style="text-align:center; margin:-6px 0 12px; font-family:Alegreya,Georgia,'Times New Roman',serif; font-weight:700; font-size:13px; color:var(--ember); letter-spacing:.02em;"></div>
+    <button id="charStatsBtn" class="skillChoice" style="justify-content:center; margin-bottom:12px;">
+      <div class="schName">Character Stats</div>
+    </button>
+    <div class="dollWrap">
+    <div id="paperdoll" class="paperdoll">
+      <div class="pdHead"></div>
+      <div class="pdTorso"></div>
+      <div class="pdLegL"></div>
+      <div class="pdLegR"></div>
+    </div>
+    <!-- v491: Character / Knights tabs run down the right of the figure; Knights swaps the figure to the Squires' shared gear -->
+    <div id="dollTabs" class="dollTabs" style="display:none;"><div id="dollTabChar" class="dollTab active">Character</div><div id="dollTabKnights" class="dollTab">Knights</div></div>
+    </div>
+    <div id="knightsBag" style="display:none;"></div>
+    </div>
+    <div class="invColR">
+    <div id="invTabs" style="display:flex; gap:6px; margin:10px 0 4px;"><div id="invTabGear" class="invTab active">Gear</div><div id="invTabParts" class="invTab">Parts</div></div>
+    <div class="invDivider" id="bagDivider">Bag &mdash; tap an item for stats, or drag to equip</div>
+    <div id="bagGrid" class="bagGrid"></div>
+    <div id="partsBag" style="display:none; margin-top:6px; max-height:250px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="charStatsOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Character Stats</h2>
+      <button id="statsShowAll" type="button" class="showAllBtn">Show all</button>
+      <div id="charStatsClose" class="closeBtn">X</div>
+    </div>
+    <div id="statTip"></div>
+    <div id="invStats" class="invStats"></div>
+  </div>
+</div>
+
+<div id="itemCompareOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard" style="max-width:640px; width:96%;">
+    <div class="invHeader">
+      <h2 style="flex:1; text-align:left;">Compare</h2>
+      <div id="itemCompareClose" class="closeBtn">X</div>
+    </div>
+    <div id="itemCompareBody" class="icCols" style="margin-bottom:6px;"></div>
+  </div>
+</div>
+
+<div id="itemDetailOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2 id="itemDetailName" style="flex:1; text-align:left;">Item</h2>
+      <div id="itemDetailClose" class="closeBtn">X</div>
+    </div>
+    <div id="itemDetailStats" style="font-size:12px; color:var(--bone-dim); margin-bottom:16px; line-height:1.7;"></div>
+    <div class="skillChoices">
+      <button id="itemDetailCompare" class="skillChoice" style="justify-content:center; display:none;">
+        <div class="schName">Compare</div>
+      </button>
+      <button id="itemDetailEquip" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Equip</div>
+      </button>
+      <button id="itemDetailUse" class="skillChoice" style="justify-content:center; display:none;">
+        <div class="schName">Use</div>
+      </button>
+      <button id="itemDetailBuy" class="skillChoice" style="justify-content:center; display:none;">
+        <div class="schName">Buy &mdash; <span id="itemDetailBuyPrice"></span></div>
+      </button>
+      <button id="itemDetailSell" class="skillChoice" style="justify-content:center; display:none;">
+        <div class="schName">Sell &mdash; <span id="itemDetailSellPrice"></span></div>
+      </button>
+      <button id="itemDetailDrop" class="skillChoice" style="justify-content:center; display:none;">
+        <div class="schName">Drop</div>
+      </button>
+      <button id="itemDetailUnequip" class="skillChoice" style="justify-content:center; display:none;">
+        <div class="schName">Unequip</div>
+      </button>
+      <button id="itemDetailWithdraw" class="skillChoice" style="justify-content:center; display:none;">
+        <div class="schName">Withdraw</div>
+      </button>
+      <button id="itemDetailDeposit" class="skillChoice" style="justify-content:center; display:none;">
+        <div class="schName">Store in Stash</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="shopOverlay" class="modalOverlay fsOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <!-- v86: shows "Blacksmith" or "The Hunter" depending on which Town
+           vendor is currently open -- see openVendorShop(). -->
+      <h2 id="shopTitle">Blacksmith</h2>
+      <div id="shopClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub">Gold: <span id="shopGold">0g</span></p>
+    <div class="shopColumns">
+      <div class="shopColLeft">
+        <div class="invDivider" id="shopStockLabel">For Sale</div>
+        <div class="shopGridFrame" id="shopStockFrame"><div id="shopStock" class="bagGrid"></div></div>
+        <div id="socketPanel" style="display:none;">
+          <div class="invDivider">Socket Bench</div>
+          <div id="socketBench" class="socketBench">
+            <div id="socketBenchEmpty">Drag a weapon or armor piece here<br>(from your bag or your equipment)<br><span style="font-size:11px;">or just tap it</span></div>
+            <div id="socketBenchItem"></div>
+          </div>
+          <div id="socketInfo"></div>
+          <div style="display:flex; justify-content:center;"><div id="socketDoBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Add Socket</div></div>
+        </div>
+      </div>
+      <div class="shopColRight">
+        <div class="invDivider">Equipped</div>
+        <div class="shopPdFrame">
+          <div id="shopPaperdoll" class="paperdoll">
+            <div class="pdHead"></div>
+            <div class="pdTorso"></div>
+            <div class="pdLegL"></div>
+            <div class="pdLegR"></div>
+          </div>
+        </div>
+        <div class="invDivider">Your Bag</div>
+        <div class="shopGridFrame"><div id="shopBag" class="bagGrid"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="menuOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Menu</h2>
+      <div id="menuClose" class="closeBtn">X</div>
+    </div>
+    <!-- v81: top-level Menu trimmed to exactly Settings / Support / Log Out /
+         Exit Game, plus Achievements kept alongside Settings (it was never
+         asked to be removed -- see the Support submenu below for what used
+         to be the "Support Shop" group's two direct buttons). -->
+    <div class="skillChoices">
+      <button id="menuSettingsBtn" class="skillChoice">
+        <div class="schIcon">&#9881;</div>
+        <div><div class="schName">Settings</div><div class="schDesc">Volume, music &amp; effects</div></div>
+      </button>
+      <button id="menuAchievementsBtn" class="skillChoice">
+        <div class="schIcon">&#127942;</div>
+        <div><div class="schName">Achievements</div><div class="schDesc">Track your accomplishments</div></div>
+      </button>
+      <button id="menuSupportBtn" class="skillChoice">
+        <div class="schIcon">&#128142;</div>
+        <div><div class="schName">Support</div><div class="schDesc">Cat Companion &amp; Expanded Stash</div></div>
+      </button>
+      <button id="menuLogoutBtn" class="skillChoice">
+        <div class="schIcon">&#8617;</div>
+        <div><div class="schName">Log Out</div><div class="schDesc">Save and return to the title screen</div></div>
+      </button>
+      <button id="menuExitBtn" class="skillChoice">
+        <div class="schIcon">&#9099;</div>
+        <div><div class="schName">Exit Game</div><div class="schDesc">Close the app</div></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- v81: Support submenu -- opened from the Menu's new "Support" button,
+     using the exact same nested-modal convention Settings/Achievements
+     already established (menuOverlay hides, this shows in its place;
+     closing it returns to the Menu, not all the way out). Holds the two
+     former "Support Shop" placeholder buttons (Cat Companion, Expanded
+     Stash -- "Expanded Stand" was a typo, fixed here), now real ON/OFF
+     toggles instead of dead "coming soon" taps. -->
+<div id="supportOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Support</h2>
+      <div id="supportClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub">Account-wide perks, shared by every character on this device.</p>
+    <div id="toggleCatCompanion" class="toggleRow">
+      <div class="schIcon">&#128008;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Cat Companion</div>
+        <div class="schDesc">A furry friend that auto-collects nearby gold &amp; item drops for you</div>
+      </div>
+      <div class="buyBtn" id="buyCatBtn">$2.99</div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <div id="toggleExpandedStash" class="toggleRow">
+      <div class="schIcon">&#127903;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Expanded Stash</div>
+        <div class="schDesc">3 extra storage tabs in the Mistfall stash chest</div>
+      </div>
+      <div class="buyBtn" id="buyStashBtn">$1.99</div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <button id="restorePurchasesBtn" class="skillChoice" style="justify-content:center; margin-top:8px;"><div class="schName">Restore Purchases</div></button>
+  </div>
+</div>
+
+<div id="questGiverOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Aldric the Elder</h2>
+      <div id="questGiverClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub" id="questGiverText">&quot;Help, our hunting party hasn't returned. Please find the 3 hunters.&quot;</p>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+      <div id="questAcceptBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Accept</div>
+      <div id="questLeaveBtn" class="plaque portalBtn secondary" style="position:static; transform:none;">Leave</div>
+    </div>
+  </div>
+</div>
+
+<div id="respecOverlay" class="modalOverlay" style="display:none;">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Skill Respec</h2>
+      <div id="respecClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub" id="respecText">Reset all skills and return all skill points? This action cannot be undone.</p>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+      <div id="respecConfirmBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Confirm Respec</div>
+      <div id="respecCancelBtn" class="plaque portalBtn secondary" style="position:static; transform:none;">Cancel</div>
+    </div>
+  </div>
+</div>
+
+<div id="wellOverlay" class="modalOverlay" style="display:none;">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>The Well</h2>
+      <div id="wellClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub">What would you like to do?</p>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;">
+      <div id="wellHealBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Drink & Heal</div>
+      <div id="wellRespecBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Reset Skills</div>
+    </div>
+  </div>
+</div>
+
+<!-- v86: item 5 of the UI/UX overhaul -- the rescued Hunter (the bonfire NPC,
+     interactKind 'bonfireHunter') now offers a small Talk/Shop choice instead
+     of only ever speaking a single static thank-you line. JUDGMENT CALL: a
+     simple 2-option prompt (same plaque/portalBtn look as the Old Man's own
+     Accept/Leave prompt just above) rather than folding Shop into the
+     existing thank-you toast or auto-opening the vendor screen outright --
+     keeps the existing "Talk" flavor line fully intact and reachable exactly
+     as before, while adding Shop as a clearly separate, deliberate choice. -->
+<div id="hunterOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Garrick the Hunter</h2>
+      <div id="hunterClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub" id="hunterText">&quot;Thank you for finding me. I&#39;m glad to be home.&quot;</p>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+      <div id="hunterTalkBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Talk</div>
+      <div id="hunterShopBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Shop</div>
+    </div>
+  </div>
+</div>
+
+<div id="smithOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Brom the Blacksmith</h2>
+      <div id="smithClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub" id="smithText"></p>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;">
+      <div id="smithQuestBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Quest</div>
+      <div id="smithSocketBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Socketing</div>
+      <div id="smithShopBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Shop</div>
+    </div>
+  </div>
+</div>
+
+<div id="npcOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2 id="npcTitle">Witch</h2>
+      <div id="npcClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub" id="npcText"></p>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+      <div id="npcBtn" class="plaque portalBtn primary" style="position:static; transform:none;">Continue</div>
+    </div>
+  </div>
+</div>
+
+<div id="runeOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Sealed Gate</h2>
+      <div id="runeClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub" id="runeText">A frost-rimed gate barred by ancient magic. A rune-shaped hollow waits in the stone.</p>
+    <div style="display:flex; justify-content:center; margin:14px 0;">
+      <div id="runeSlot" style="width:84px; height:84px; border:2px dashed #7fbcd8; border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:38px; color:#5fd0ff; background:rgba(20,40,60,.6);">+</div>
+    </div>
+    <div style="display:flex; justify-content:center;">
+      <div id="runeEnterBtn" class="plaque portalBtn primary" style="position:static; transform:none; opacity:.4;">Enter</div>
+    </div>
+  </div>
+</div>
+
+<div id="teleportOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Waypoint</h2>
+      <div id="teleportClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub">Choose a destination.</p>
+    <div class="skillChoices">
+      <button id="teleportTown" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Mistfall</div>
+      </button>
+      <button id="teleportRiverValley" class="skillChoice" style="justify-content:center;">
+        <div class="schName">River Valley</div>
+      </button>
+      <button id="teleportSunlitPlains" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Withered Crossroads</div>
+      </button>
+      <button id="teleportLighthouse1" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Lighthouse Tower Level 1</div>
+      </button>
+      <button id="teleportLighthouse5" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Lighthouse Tower Level 5</div>
+      </button>
+      <button id="teleportCursedCemetery" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Cursed Cemetery</div>
+      </button>
+      <button id="teleportDarkCrypt" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Dark Crypt</div>
+      </button>
+      <button id="teleportLakeside" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Lakeside Ruins</div>
+      </button>
+      <button id="teleportAncientRuins" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Flooded Temple</div>
+      </button>
+      <button id="teleportBlackMarsh" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Black Marsh</div>
+      </button>
+      <button id="teleportForgottenTower" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Forgotten Tower</div>
+      </button>
+      <button id="teleportHighlands" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Barren Highlands</div>
+      </button>
+      <button id="teleportMountainPass" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Mountain Pass</div>
+      </button>
+      <button id="teleportIcySummit" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Icy Summit</div>
+      </button>
+      <button id="teleportDeep" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Ember Caverns</div>
+      </button>
+      <button id="teleportFrosthold" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Frosthold Keep</div>
+      </button>
+      <button id="teleportMine" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Frosthold Boiler Halls</div>
+      </button>
+      <button id="teleportRedridge" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Redridge Canyon</div>
+      </button>
+      <button id="teleportHighward" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Highward</div>
+      </button>
+      <button id="teleportCliffside" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Cliffside Ascent</div>
+      </button>
+      <button id="teleportKeep" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Shadow Keep Cloister</div>
+      </button>
+      <button id="teleportHold" class="skillChoice" style="justify-content:center;">
+        <div class="schName">The Demon Hold</div>
+      </button>
+      <button id="teleportRing" class="skillChoice" style="justify-content:center;">
+        <div class="schName">The Breach Gate</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="stashOverlay" class="modalOverlay fsOverlay">
+  <div class="modalCard plaque invCard invCardWide">
+    <div class="invHeader">
+      <h2>Stash</h2>
+      <div id="stashClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub">Shared by every character on this device. Tap a gold total to move it all.</p>
+    <div class="invStats" style="grid-template-columns:1fr 1fr;">
+      <div id="stashGoldCell" style="cursor:pointer;">Stash Gold<b id="stashGoldNum">0</b></div>
+      <div id="bagGoldCell" style="cursor:pointer;">Your Gold<b id="bagGoldNum">0</b></div>
+    </div>
+    <div class="stashCols">
+    <div class="stashColL">
+    <div class="invDivider">Stash</div>
+    <!-- v81: Expanded Stash -- 3 extra tabs, shown only while the Support
+         submenu's Expanded Stash toggle is ON (see renderStashTabs). Reuses
+         the existing skill-tree tab-button style (.treeTabs/.treeTabBtn)
+         for visual consistency rather than inventing a new tab look. -->
+    <div id="stashTabs" class="treeTabs" style="display:none;"></div>
+    <div id="stashGrid" class="bagGrid"></div>
+    </div>
+    <div class="stashColM">
+    <div class="invDivider">Equipped</div>
+    <div class="shopPdFrame">
+      <div id="stashPaperdoll" class="paperdoll">
+        <div class="pdHead"></div>
+        <div class="pdTorso"></div>
+        <div class="pdLegL"></div>
+        <div class="pdLegR"></div>
+      </div>
+    </div>
+    </div>
+    <div class="stashColR">
+    <div class="invDivider">Your Bag &mdash; drag items between them</div>
+    <div id="stashBagGrid" class="bagGrid"></div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- v85: Region Map -- opened from #mapBtn (replaces the old top-right
+     depth/level plaque). First-pass map: Town gets a real schematic
+     plotted from its actual landmark coordinates; every other zone gets a
+     simpler "known landmarks" reference list, since procedurally-generated
+     zones don't have a fixed/discoverable layout to plot yet (see
+     renderRegionMap()). The World Map button up top is a placeholder --
+     "Coming Soon", same toast treatment other not-yet-built features
+     (Cat Companion/Expanded Stash) used before they shipped. -->
+<div id="regionMapOverlay" class="modalOverlay fsOverlay">
+  <div class="modalCard plaque invCard mapCard">
+    <div class="invHeader">
+      <h2>Map</h2>
+      <div id="regionMapClose" class="closeBtn">X</div>
+    </div>
+    <div class="mapBar">
+      <h3 class="regionMapTitle" id="regionMapTitle">Mistfall Square</h3>
+      <button id="worldMapBtn" class="skillChoice mapToggle"><div class="schName" style="color:#e8c44a;">World Map</div></button>
+    </div>
+    <div class="regionMapCanvas" id="regionMapCanvas"></div>
+  </div>
+</div>
+
+<div id="questLogOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Quests</h2>
+      <div id="questLogClose" class="closeBtn">X</div>
+    </div>
+    <div id="questTabs" style="display:flex; gap:8px; margin:0 0 10px;">
+      <div class="treeTabBtn active" data-qtab="active" style="flex:1; text-align:center;">Active</div>
+      <div class="treeTabBtn" data-qtab="completed" style="flex:1; text-align:center;">Completed</div>
+    </div>
+    <div id="questLogList"></div>
+  </div>
+</div>
+
+<div id="settingsOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Settings</h2>
+      <div id="settingsClose" class="closeBtn">X</div>
+    </div>
+    <button id="settingsSoundBtn" class="skillChoice" style="margin-bottom:8px;">
+      <div class="schIcon">&#128266;</div>
+      <div><div class="schName">Sound</div><div class="schDesc">Master volume, music and sound effects</div></div>
+    </button>
+    <button id="settingsLootBtn" class="skillChoice" style="margin-bottom:8px;">
+      <div class="schIcon">&#128188;</div>
+      <div><div class="schName">Loot</div><div class="schDesc">Auto pick-up preferences by item rarity</div></div>
+    </button>
+    <button id="settingsCombatBtn" class="skillChoice" style="margin-bottom:8px;">
+      <div class="schIcon">&#9876;</div>
+      <div><div class="schName">Combat</div><div class="schDesc">Damage number display</div></div>
+    </button>
+    <button id="settingsGraphicsBtn" class="skillChoice" style="margin-bottom:8px;">
+      <div class="schIcon">&#9681;</div>
+      <div><div class="schName">Graphics</div><div class="schDesc">Brightness and film grain</div></div>
+    </button>
+    <div id="toggleHideAch" class="toggleRow" style="margin-bottom:8px;">
+      <div class="schIcon">&#127942;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Hide Achievement Pop-ups</div>
+        <div class="schDesc">Achievements still unlock and can be viewed from the Menu</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <button id="settingsControlsBtn" class="skillChoice" style="margin-bottom:8px;">
+      <div class="schIcon">&#9000;</div>
+      <div><div class="schName">Controls</div><div class="schDesc">Keyboard &amp; mouse (WASD, click to strike) and key bindings</div></div>
+    </button>
+  </div>
+</div>
+
+<div id="soundOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Sound</h2>
+      <div id="soundClose" class="closeBtn">X</div>
+    </div>
+    <div class="settingsRow">
+      <div class="settingsLabel">Master Volume <b id="volumeValueLabel">80%</b></div>
+      <input type="range" id="volumeSlider" class="settingsSlider" min="0" max="100" value="80">
+      <div class="settingsLabel" style="margin-top:10px;">Music <b id="musicValueLabel">60%</b></div>
+      <input type="range" id="musicSlider" class="settingsSlider" min="0" max="100" value="60">
+      <div class="settingsLabel" style="margin-top:10px;">Sound Effects <b id="sfxValueLabel">80%</b></div>
+      <input type="range" id="sfxSlider" class="settingsSlider" min="0" max="100" value="80">
+    </div>
+  </div>
+</div>
+<div id="graphicsOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Graphics</h2>
+      <div id="graphicsClose" class="closeBtn">X</div>
+    </div>
+    <div class="toggleRow segRow">
+      <div class="toggleRowBody">
+        <div class="schName">Quality</div>
+        <div class="schDesc">Drawing sharpness and glow effects. Auto lowers them by itself when the game runs slow.</div>
+        <div class="segCtl" id="gfxSeg"><button type="button" data-v="auto">Auto</button><button type="button" data-v="high">High</button><button type="button" data-v="medium">Med</button><button type="button" data-v="low">Low</button></div>
+      </div>
+    </div>
+    <div class="toggleRow segRow">
+      <div class="toggleRowBody">
+        <div class="schName">Frame Rate</div>
+        <div class="schDesc">60 is smoothest. 30 saves battery and keeps slower phones cooler and steadier.</div>
+        <div class="segCtl" id="fpsSeg"><button type="button" data-v="30">30 FPS</button><button type="button" data-v="60">60 FPS</button></div>
+      </div>
+    </div>
+    <div class="toggleRow segRow">
+      <div class="toggleRowBody">
+        <div class="schName">Brightness <b id="brightValueLabel">70%</b></div>
+        <div class="schDesc">Makes the whole picture lighter or darker.</div>
+        <input type="range" id="brightSlider" class="settingsSlider" min="50" max="120" step="5" value="70">
+      </div>
+    </div>
+    <div id="toggleGrain" class="toggleRow">
+      <div class="toggleRowBody">
+        <div class="schName">Film Grain</div>
+        <div class="schDesc">A faint moving grain over the picture</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <div class="toggleRow segRow" style="margin-top:8px;">
+      <div class="schIcon">&#128241;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Screen Orientation</div>
+        <div class="schDesc">Auto follows how you hold your phone. Lock it to always play in landscape or portrait.</div>
+        <div class="segCtl" id="orientSeg"><button type="button" data-v="auto">Auto</button><button type="button" data-v="landscape">Landscape</button><button type="button" data-v="portrait">Portrait</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="combatOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Combat</h2>
+      <div id="combatClose" class="closeBtn">X</div>
+    </div>
+    <div id="toggleDamageNumbers" class="toggleRow">
+      <div class="schIcon">&#128293;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Damage Numbers</div>
+        <div class="schDesc">Show floating damage numbers when you hit enemies</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <div id="toggleDotNumbers" class="toggleRow">
+      <div class="schIcon">&#9832;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Damage Over Time Numbers</div>
+        <div class="schDesc">Small coloured numbers for burn, poison, bleed and shock ticks</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <div id="toggleFollowerNumbers" class="toggleRow">
+      <div class="schIcon">&#128058;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Follower Damage Numbers</div>
+        <div class="schDesc">Show numbers when your wolves, bears and other followers hit enemies</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="lootOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Loot</h2>
+      <div id="lootClose" class="closeBtn">X</div>
+    </div>
+    <p class="settingsNote" style="margin:0 0 10px;">Auto pick-up is off by default: walk over an item and press the interact button to grab it. Switch a rarity on to pick it up just by walking over it.</p>
+    <div id="toggleAutoCommon" class="toggleRow">
+      <div class="schIcon">&#9898;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Auto Pick Up Common Items</div>
+        <div class="schDesc">Walk over white items to grab them. Off: tap the pick-up button instead</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <div id="toggleAutoMagic" class="toggleRow">
+      <div class="schIcon">&#128309;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Auto Pick Up Magic Items</div>
+        <div class="schDesc">Walk over blue items to grab them. Off: tap the pick-up button instead</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <div id="toggleAutoRare" class="toggleRow">
+      <div class="schIcon">&#128993;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Auto Pick Up Rare Items</div>
+        <div class="schDesc">Walk over yellow items to grab them. Off: tap the pick-up button instead</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <div id="toggleAutoClassOnly" class="toggleRow">
+      <div class="schIcon">&#128737;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Only Auto-Loot Equippable Gear</div>
+        <div class="schDesc">Auto pick-up skips gear your class can't wear or wield (this class only). Other loot is unaffected</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="controlsOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Controls</h2>
+      <div id="controlsClose" class="closeBtn">X</div>
+    </div>
+    <div id="togglePcControls" class="toggleRow">
+      <div class="schIcon">&#9000;</div>
+      <div class="toggleRowBody">
+        <div class="schName">Keyboard &amp; Mouse</div>
+        <div class="schDesc">WASD to move, left click to strike (hold to keep attacking), right click to dodge. Touch controls keep working.</div>
+      </div>
+      <div class="toggleSwitch"><div class="toggleKnob"></div></div>
+    </div>
+    <p class="settingsNote" style="margin:0 0 8px;">Click a key to change it, then press the new key. Esc cancels, Backspace clears. W A S D are always movement. Your cursor aims strikes and skills when it is over an enemy.</p>
+    <div id="controlsKeyList"></div>
+    <p id="controlsNote" class="settingsNote" style="margin:6px 0 10px; min-height:14px; color:var(--gold);"></p>
+    <button id="controlsResetBtn" class="skillChoice"><div><div class="schName">Reset to defaults</div><div class="schDesc">Skills 1 / 2 / 3, Potion Q, Interact E, Dodge Space</div></div></button>
+  </div>
+</div>
+
+<link rel="stylesheet" href="css/achievements.css">
+<div id="achToast"><div class="achIco"></div><div><div class="t1">Achievement Unlocked</div><div class="t2"></div></div></div>
+<div id="achievementsOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard">
+    <div class="invHeader">
+      <h2>Achievements</h2>
+      <div id="achievementsClose" class="closeBtn">X</div>
+    </div>
+    <p class="modalSub" id="achSummary"></p>
+    <div id="achList"></div>
+  </div>
+</div>
+
+<div id="confirmDeleteOverlay" class="modalOverlay">
+  <div class="modalCard plaque invCard" style="text-align:center;">
+    <h2>Delete Character?</h2>
+    <p class="modalSub" id="confirmDeleteText">This cannot be undone.</p>
+    <div class="skillChoices">
+      <button id="confirmDeleteYes" class="skillChoice" style="justify-content:center; border-color:var(--blood);">
+        <div class="schName" style="color:var(--blood);">Delete</div>
+      </button>
+      <button id="confirmDeleteNo" class="skillChoice" style="justify-content:center;">
+        <div class="schName">Cancel</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="overlay">
+  <h1>You Died</h1>
+  <p class="big">Deaths: <span id="deadDepth">1</span></p>
+  <p>Level <span id="deadLevel">1</span> &middot; <span id="deadGold">0</span> gold collected</p>
+  <p id="deadBest"></p>
+  <p style="font-size:12px; color:var(--bone-dim); margin-top:6px;">You'll keep your level and gear, but your gold is gone.</p>
+  <button id="retryBtn">Respawn in Mistfall</button>
+  <button id="respawnRegionBtn" style="margin-top:12px; background:linear-gradient(180deg,#6f8a9a,#3f5563); box-shadow:0 3px 0 #22303a; color:#0d1418;">Respawn in Region</button>
+</div>
+
+<div id="start" class="tsHost">
+  <svg class="tsScene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="tsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030205"/><stop offset=".55" stop-color="#120509"/><stop offset=".85" stop-color="#3a0f08"/><stop offset="1" stop-color="#6a2009"/></linearGradient>
+      <radialGradient id="tsMoon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9c4" stop-opacity=".9"/><stop offset=".35" stop-color="#d9a070" stop-opacity=".25"/><stop offset="1" stop-color="#d9a070" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="700" fill="url(#tsSky)"/>
+    <circle cx="880" cy="210" r="80" fill="url(#tsMoon)"/><circle cx="880" cy="210" r="16" fill="#f4dcb4" opacity=".75"/>
+    <path d="M0 700 L0 493 L93 479 L190 451 L249 518 L363 491 L434 410 L522 427 L610 449 L675 450 L792 462 L899 446 L958 436 L1054 486 L1110 424 L1198 440 L1200 700Z" fill="#1a0a0c"/>
+    <path d="M0 700 L0 534 L73 491 L141 529 L216 558 L286 518 L373 566 L432 566 L519 512 L564 486 L660 516 L736 560 L779 527 L824 557 L880 572 L948 535 L1037 528 L1115 530 L1194 533 L1251 485 L1200 700Z" fill="#0d0507"/>
+    <g transform="translate(600 640) scale(.8) translate(-190 -640)" fill="#050203">
+      <path d="M150 640 L150 420 L158 400 L166 420 L166 470 L182 470 L182 360 L190 338 L198 360 L198 470 L214 470 L214 420 L222 400 L230 420 L230 640Z"/>
+      <path d="M182 640 L182 520 Q190 490 198 520 L198 640Z" fill="#7a2a08" opacity=".75"/>
+      <path d="M110 640 L110 520 L120 505 L130 520 L130 640Z"/><path d="M250 640 L250 500 L262 480 L274 500 L274 640Z"/>
+    </g>
+    <path d="M0 700 L0 621 L143 616 L305 617 L466 639 L582 611 L717 612 L800 625 L895 623 L1022 639 L1115 631 L1275 617 L1200 700Z" fill="#050203"/>
+  </svg>
+  <div class="tsGlow"></div>
+  <span class="tsEmber" style="--x:8%;--d:9s;--dl:-1s;--dx:20px"></span><span class="tsEmber" style="--x:17%;--d:11s;--dl:-4s;--dx:-30px"></span><span class="tsEmber" style="--x:26%;--d:8s;--dl:-2s;--dx:40px"></span><span class="tsEmber" style="--x:34%;--d:12s;--dl:-7s;--dx:-20px"></span><span class="tsEmber" style="--x:43%;--d:10s;--dl:-3s;--dx:30px"></span><span class="tsEmber" style="--x:52%;--d:9.5s;--dl:-6s;--dx:-40px"></span><span class="tsEmber" style="--x:61%;--d:11.5s;--dl:-0s;--dx:25px"></span><span class="tsEmber" style="--x:70%;--d:8.5s;--dl:-5s;--dx:-25px"></span><span class="tsEmber" style="--x:78%;--d:10.5s;--dl:-8s;--dx:35px"></span><span class="tsEmber" style="--x:86%;--d:9s;--dl:-2.5s;--dx:-35px"></span><span class="tsEmber" style="--x:93%;--d:12s;--dl:-9s;--dx:15px"></span><span class="tsEmber" style="--x:48%;--d:13s;--dl:-10s;--dx:-15px"></span>
+  <div class="tsVig"></div>
+  <div class="tsTitleWrap">
+    <h1>RUNEFALL</h1>
+    <div class="tsRule"><i></i><b></b><i></i></div>
+  </div>
+  <div class="tsMenu">
+    <p id="continueSub" style="display:none;"></p>
+    <button id="continueBtn" style="display:none;">Continue</button>
+    <button id="startBtn">New Character</button>
+    <button id="lbBtn">Leaderboard</button>
+    <button id="pgsBtn" class="pgsLink" style="display:none;">Sign in to Google Play Games</button>
+  </div>
+  <div id="lbTop5" class="lbTop5"></div>
+</div>
+
+<div id="lbScreen" class="tsHost">
+  <h1>Leaderboard</h1>
+  <p class="classSub">Deepest Breach first, then highest level</p>
+  <div id="lbList" class="lbList"></div>
+  <div id="lbMe" class="lbMe"></div>
+  <div class="classActions"><button id="lbRefresh" class="tsBackBtn">Refresh</button><button id="lbBack" class="tsBackBtn">Back</button></div>
+</div>
+
+<div id="cloudOverlay" class="modalOverlay" style="z-index:30;">
+  <div class="modalCard plaque invCard" style="text-align:center;">
+    <h2>Cloud Save Found</h2>
+    <p class="modalSub" id="cloudText"></p>
+    <div class="skillChoices">
+      <button id="cloudUse" class="skillChoice" style="justify-content:center;"><div class="schName">Use the cloud save</div></button>
+      <button id="cloudKeep" class="skillChoice" style="justify-content:center;"><div class="schName">Keep this device</div></button>
+    </div>
+  </div>
+</div>
+
+<div id="charSelect" class="tsHost">
+  <h1>Your Characters</h1>
+  <p class="classSub" id="charSelectSub">Choose a character to continue</p>
+  <div class="classGrid" id="charList"></div>
+  <button id="charBack" class="tsBackBtn">Back</button>
+</div>
+
+<div id="classSelect" class="tsHost">
+  <h1>Choose Your Class</h1>
+  <p class="classSub">Pick who descends into the dark</p>
+  <div class="classGrid">
+    <button id="classWarrior" class="classCard">
+      <div class="classIcon">&#9876;&#65039;</div>
+      <div class="className">Warrior</div>
+      <div class="classDesc">Melee bruiser. Sword &amp; shield or a two-handed greatsword.</div>
+    </button>
+    <button id="classRanger" class="classCard">
+      <div class="classIcon">&#127993;</div>
+      <div class="className">Ranger</div>
+      <div class="classDesc">Ranged skirmisher. Fights with a bow from a distance.</div>
+    </button>
+    <button id="classMystic" class="classCard">
+      <div class="classIcon">&#128302;</div>
+      <div class="className">Mystic</div>
+      <div class="classDesc">Arcane spellcaster. Fights with a spell-infused staff from a distance.</div>
+    </button>
+  </div>
+  <div class="classActions"><button id="classBack" class="tsBackBtn">Back</button><button id="classConfirm" class="tsBackBtn" disabled>Confirm</button></div>
+</div>
+</div>
+
+<script src="js/load.js"></script>
+</body>
+</html>
+
+</body></html>

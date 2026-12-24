@@ -231,3 +231,32 @@ section { position: relative; }
   .btable { min-width: 680px; } .brow { grid-template-columns: 92px repeat(5, 1fr); }
   .bpic { height: 70px; } .bpic.tall { height: 110px; } .bcell b { font-size: 11.5px; }
 }
+
+/* ---- Building Runefall page (Dec 24) ---- */
+.intro { max-width: 780px; margin: -24px auto 40px; text-align: center; color: var(--ink-dim); }
+.vsoon { background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; }
+.vsoon::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #07080ab0 0%, #07080af0 75%); }
+.vsoon > div { position: relative; max-width: 560px; padding: 24px; }
+.vsoon h3 { margin: 8px 0; font-size: clamp(24px, 3.4vw, 38px); color: var(--title, var(--gold-hi)); }
+.vsoon p { color: var(--ink-dim); margin: 0; }
+.flow { display: grid; gap: 14px; max-width: 980px; margin: 0 auto; }
+.fstep { display: grid; grid-template-columns: 56px 220px 1fr; gap: 0 20px; align-items: baseline; background: linear-gradient(90deg, #17151399, #0c0b0acc);
+  border: 1px solid #5a3e2299; padding: 20px 24px; box-shadow: 0 10px 30px #000a; }
+.fnum { font-family: "RFCinzel", serif; color: var(--blood); filter: brightness(1.7); font-size: 22px; letter-spacing: .1em; }
+.fstep h3 { margin: 0; color: var(--gold-hi); font-size: 21px; }
+.fstep p { margin: 0; font-size: 16px; color: var(--ink-dim); }
+@media (max-width: 760px) { .fstep { grid-template-columns: 44px 1fr; } .fstep p { grid-column: 1 / -1; margin-top: 8px; } }
+.gens { display: grid; gap: 40px; }
+.gen { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: center; }
+.gplay { position: relative; aspect-ratio: 16/9; background: #000 center / cover no-repeat; box-shadow: 0 20px 60px #000; border: 1px solid #5a3e2288;
+  display: flex; align-items: center; justify-content: center; }
+.gplay:not(.on)::before { content: ""; position: absolute; inset: 0; background: #07080a66; }
+.gplay .gstart { position: relative; }
+.gplay iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.ginfo h3 { margin: 6px 0 10px; color: var(--gold-hi); font-size: 28px; }
+.ginfo p { margin: 0 0 12px; }
+.ginfo .gnote { font-size: 15px; color: var(--ink-dim); font-style: italic; }
+.glinks { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.glinks a:not(.btn), .gfull { color: var(--gold-text); font: inherit; font-size: 16px; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.gen .kicker { font-family: "Cinzel", serif; letter-spacing: .3em; font-size: 12px; color: var(--blood); text-transform: uppercase; filter: brightness(1.6); }
+@media (max-width: 860px) { .gen { grid-template-columns: 1fr; } }
