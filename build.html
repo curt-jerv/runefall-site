@@ -51,7 +51,7 @@
     <div class="wrap">
       <div class="title reveal"><div class="kicker">The workflow</div><h2>One Developer, Many Claudes</h2><div class="rule"></div></div>
       <p class="intro reveal">Runefall is made by one person with no coding background, working with Claude, Anthropic's AI. Here is the loop every part of the game goes through.</p>
-      <div class="flow"><div class="fstep reveal"><div class="fnum">I</div><h3>The idea</h3><p>Every feature starts as a plain-words note from the developer: a list of what to build or fix, a sketch, a screenshot from the last play-test. No code is written by hand. The game&#x27;s look is held to a written art bible, with Diablo II and Path of Exile as the measure.</p></div><div class="fstep reveal"><div class="fnum">II</div><h3>Claude builds it</h3><p>The work runs in a Claude project. A coordinator Claude takes each request and opens a thread for it (a region, a boss, a skill tree, this website), and the Claude in that thread writes the C# code, checks the game&#x27;s rules with tests and sends the change. Claude Code works in the cloud, and on the developer&#x27;s laptop when Unity itself has to be driven.</p></div><div class="fstep reveal"><div class="fnum">III</div><h3>Art and models</h3><p>Paintings, item pictures and skill icons are made with Gemini and then cut and fitted by script. 3D models come from free CC0 packs such as Quaternius, plus sculpts made in Meshy, converted and rigged with Blender scripts.</p></div><div class="fstep reveal"><div class="fnum">IV</div><h3>Play-test</h3><p>Each batch of changes is pulled into Unity and played on the laptop and on an Android phone. What looks wrong or feels wrong goes back as the next note, and the loop starts again.</p></div><div class="fstep reveal"><div class="fnum">V</div><h3>Ship</h3><p>Finished work goes straight to GitHub, batch by batch (1,267 batches so far), and Android builds go to Google Play. The website, the store page and the trailer were made the same way.</p></div></div>
+      <div class="flow"><div class="fstep reveal"><div class="fnum">I</div><h3>The idea</h3><p>Every feature starts as a plain-words note from the developer: a list of what to build or fix, a sketch, a screenshot from the last play-test. No code is written by hand. The game&#x27;s look is held to a written art bible, with Diablo II and Path of Exile as the measure.</p></div><div class="fstep reveal"><div class="fnum">II</div><h3>Claude builds it</h3><p>The work runs in a Claude project. A coordinator Claude takes each request and opens a thread for it (a region, a boss, a skill tree, this website), and the Claude in that thread writes the C# code, checks the game&#x27;s rules with tests and sends the change. Claude Code works in the cloud, and on the developer&#x27;s laptop when Unity itself has to be driven.</p></div><div class="fstep reveal"><div class="fnum">III</div><h3>Art and models</h3><p>Paintings, item pictures and skill icons are made with Gemini and then cut and fitted by script. 3D models come from free CC0 packs such as Quaternius, plus sculpts made in Meshy, converted and rigged with Blender scripts.</p></div><div class="fstep reveal"><div class="fnum">IV</div><h3>Play-test</h3><p>Each batch of changes is pulled into Unity and played on the laptop and on an Android phone. What looks wrong or feels wrong goes back as the next note, and the loop starts again.</p></div><div class="fstep reveal"><div class="fnum">V</div><h3>Ship</h3><p>Finished work goes straight to GitHub, batch by batch (1,567 batches so far), and Android builds go to Google Play. The website, the store page and the trailer were made the same way.</p></div></div>
     </div>
   </section>
   <section class="stone" id="versions">
@@ -59,37 +59,66 @@
       <div class="title reveal"><div class="kicker">Three generations</div><h2>Play the Older Versions</h2><div class="rule"></div></div>
       <p class="intro reveal">Runefall has been built three times. The first two are kept here, playable, just as they were left.</p>
       <div class="gens"><div class="gen reveal">
-  <div class="gplay" id="gp-html" data-src="play/html/index.html" style="background-image:url('assets/art/v1_html.jpg')">
+  <div class="ginfo"><div><div class="kicker">First version</div><h3>The HTML Game</h3><p>Where Runefall began: a 2D isometric game that runs in any browser. Its tables of items, skills and monsters are still the design reference for everything that came after.</p><p class="gnote">Mouse and keyboard. Esc pauses. Saves stay in your browser.</p></div>
+    <div class="glinks"><button class="gstop" type="button" data-for="gp-html" hidden>Stop</button><a href="play/html/index.html" target="_blank" rel="noopener">Open in a new tab</a></div></div>
+  <div class="gplay" id="gp-html" data-kind="html" data-src="play/html/index.html" style="background-image:url('assets/art/v1_html.jpg')">
     <button class="btn gstart" type="button" data-for="gp-html">Play in browser<small>The HTML Game</small></button>
   </div>
-  <div class="ginfo"><div class="kicker">First version</div><h3>The HTML Game</h3><p>Where Runefall began: a 2D isometric game that runs in any browser. Its tables of items, skills and monsters are still the design reference for everything that came after.</p><p class="gnote">Mouse and keyboard. Saves stay in your browser.</p>
-    <div class="glinks"><button class="gfull" type="button" data-for="gp-html">Full screen</button><a href="play/html/index.html" target="_blank" rel="noopener">Open in a new tab</a></div></div>
 </div><div class="gen reveal">
-  <div class="gplay" id="gp-godot" data-src="play/godot/index.html" style="background-image:url('assets/art/v2_godot.jpg')">
+  <div class="ginfo"><div><div class="kicker">Second version</div><h3>The Godot Build</h3><p>The first step into 3D, made in the Godot engine: the HTML game&#x27;s rules ported over, with real models, lights and the first version of Mistfall in three dimensions.</p><p class="gnote">Heavy: a 140 MB download that takes a minute or two to start, and it needs a strong computer. Esc pauses.</p></div>
+    <div class="glinks"><button class="gstop" type="button" data-for="gp-godot" hidden>Stop</button><a href="play/godot/index.html" target="_blank" rel="noopener">Open in a new tab</a></div></div>
+  <div class="gplay" id="gp-godot" data-kind="godot" data-src="play/godot/index.html" style="background-image:url('assets/art/v2_godot.jpg')">
     <button class="btn gstart" type="button" data-for="gp-godot">Play in browser<small>The Godot Build</small></button>
   </div>
-  <div class="ginfo"><div class="kicker">Second version</div><h3>The Godot Build</h3><p>The first step into 3D, made in the Godot engine: the HTML game&#x27;s rules ported over, with real models, lights and the first version of Mistfall in three dimensions.</p><p class="gnote">A large download (about 140 MB) that takes a minute to load. Best on a desktop browser.</p>
-    <div class="glinks"><button class="gfull" type="button" data-for="gp-godot">Full screen</button><a href="play/godot/index.html" target="_blank" rel="noopener">Open in a new tab</a></div></div>
 </div><div class="gen now reveal">
-  <div class="gplay" style="background-image:url('assets/art/v3_unity.jpg')"></div>
-  <div class="ginfo"><div class="kicker">Today</div><h3>Runefall in Unity</h3><p>The game as it is now: rebuilt in Unity 6 with true 3D
-  models, made for Android phones first, with the regions, bosses, loot and endgame shown across this site.</p>
+  <div class="ginfo"><div><div class="kicker">Today</div><h3>Runefall in Unity</h3><p>The game as it is now: rebuilt in Unity 6 with true 3D
+  models, made for Android phones first, with the regions, bosses, loot and endgame shown across this site.</p></div>
   <div class="glinks"><a class="btn" href="index.html#play">Play Runefall<small>Google Play</small></a></div></div>
+  <div class="gplay still" style="background-image:url('assets/art/v3_unity.jpg')"></div>
 </div></div>
     </div>
   </section>
 <script>
-  document.querySelectorAll('.gstart').forEach(b => b.addEventListener('click', () => {
-    const box = document.getElementById(b.dataset.for);
+  // One old game runs at a time, in its box on the page. Esc pauses the running game with its own menu, wherever the
+  // keyboard is (the page or the game); Stop unloads it. Both games are on this site, so the page can reach into them.
+  let live = null;
+  function stop(box) {
+    if (!box) return;
+    box.textContent = ''; box.classList.remove('on');
+    const b = document.createElement('button'); b.className = 'btn gstart'; b.type = 'button'; b.dataset.for = box.id;
+    b.innerHTML = box.dataset.label; b.addEventListener('click', () => start(box)); box.appendChild(b);
+    document.querySelector('.gstop[data-for="' + box.id + '"]').hidden = true;
+    if (live === box) live = null;
+  }
+  function pause(box) {
+    const f = box && box.querySelector('iframe'); if (!f) return;
+    const w = f.contentWindow;
+    try {
+      if (box.dataset.kind === 'html') {
+        w.eval("if (game && game.started && !game.over) { if (menuOverlay.style.display === 'flex') closeMenu(); else if (!game.modalOpen) openMenu(); }");
+      } else {
+        const c = w.document.querySelector('canvas');
+        ['keydown', 'keyup'].forEach(t => c.dispatchEvent(new w.KeyboardEvent(t, { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true })));
+      }
+    } catch (e) {}
+    f.focus();
+  }
+  function start(box) {
+    if (live && live !== box) stop(live);
     const f = document.createElement('iframe');
-    f.src = box.dataset.src; f.title = 'Runefall'; f.allow = 'fullscreen; autoplay; gamepad'; f.setAttribute('allowfullscreen', '');
-    box.textContent = ''; box.appendChild(f); box.classList.add('on'); f.focus();
-  }));
-  document.querySelectorAll('.gfull').forEach(b => b.addEventListener('click', () => {
-    const box = document.getElementById(b.dataset.for);
-    if (!box.querySelector('iframe')) box.parentElement.querySelector('.gstart').click();
-    (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
-  }));
+    f.src = box.dataset.src; f.title = 'Runefall'; f.allow = 'autoplay; gamepad';
+    box.textContent = ''; box.appendChild(f); box.classList.add('on'); live = box;
+    document.querySelector('.gstop[data-for="' + box.id + '"]').hidden = false;
+    f.addEventListener('load', () => {
+      f.focus();
+      // Esc pressed while the HTML game has the keyboard (the Godot game handles its own Esc)
+      if (box.dataset.kind === 'html') f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopImmediatePropagation(); pause(box); } }, true);
+    });
+  }
+  document.querySelectorAll('.gplay[data-src]').forEach(box => { box.dataset.label = box.querySelector('.gstart').innerHTML; });
+  document.querySelectorAll('.gstart').forEach(b => b.addEventListener('click', () => start(document.getElementById(b.dataset.for))));
+  document.querySelectorAll('.gstop').forEach(b => b.addEventListener('click', () => stop(document.getElementById(b.dataset.for))));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && live) { e.preventDefault(); pause(live); } });
 </script>
 
 </main>
