@@ -51,7 +51,7 @@
     <p>This is what your report will say. Nothing is sent until you send the email.</p>
     <pre id="what" style="white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #5a3e22;padding:12px 16px;color:var(--ink)"></pre>
   </div>
-  <p>Email <a id="mail" href="mailto:jacurtis126@gmail.com?subject=Runefall%20player%20report">jacurtis126@gmail.com</a>.</p>
+  <p>Email <a id="mail" href="mailto:jacurtis92@gmail.com?subject=Runefall%20player%20report">jacurtis92@gmail.com</a>.</p>
   <script>
     (function () {
       var m = /^#report=(.+)$/.exec(location.hash), text;
@@ -59,7 +59,7 @@
       try { text = decodeURIComponent(m[1]).slice(0, 1500); } catch (e) { return; }
       document.getElementById("what").textContent = text;
       document.getElementById("ready").hidden = false;
-      document.getElementById("mail").href = "mailto:jacurtis126@gmail.com?subject=" + encodeURIComponent("Runefall player report") +
+      document.getElementById("mail").href = "mailto:jacurtis92@gmail.com?subject=" + encodeURIComponent("Runefall player report") +
         "&body=" + encodeURIComponent(text + "\n\nWhat happened: ");
       document.getElementById("report").scrollIntoView();
     })();
