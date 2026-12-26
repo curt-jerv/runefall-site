@@ -263,3 +263,6 @@ section { position: relative; }
 .gstop[hidden] { display: none; }
 .gen .kicker { font-family: "Cinzel", serif; letter-spacing: .3em; font-size: 12px; color: var(--blood); text-transform: uppercase; filter: brightness(1.6); }
 @media (max-width: 860px) { .ginfo { flex-direction: column; align-items: flex-start; } }
+
+/* <button class="btn">: no browser button colour behind the stone picture (it showed white at the corners, Andrew Dec 25) */
+button.btn { background: none; background-color: transparent; border-radius: 0; box-shadow: none; cursor: pointer; appearance: none; -webkit-appearance: none; }
