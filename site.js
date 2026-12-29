@@ -9,18 +9,37 @@
     const lbImg = lb.querySelector('img');
     document.addEventListener('click', e => {
       const t = e.target.closest('[data-zoom]');
-      if (t) { lbImg.src = t.currentSrc || t.src; lbImg.alt = t.alt; lb.classList.add('on'); }
+      if (t) { lbImg.src = t.dataset.zoom || t.currentSrc || t.src; lbImg.alt = t.alt; lb.classList.add('on'); }
     });
     lb.addEventListener('click', () => lb.classList.remove('on'));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
   }
 
-  // store screenshots (assets/shots/1..8.jpg): only the ones that exist show
+  // real screenshots (assets/shots): the small picture on the page, the full one when tapped
+  const SHOTS = [
+    ['01_runeheart', 'The Runeheart Construct rises from the floor in front of the Mystic'],
+    ['02_warrior_gear', "The Warrior's gear page, wearing the golden Wayfarer's Vigil set"],
+    ['03_dreadwing', 'Dreadwing breathes fire in the Redridge Crater'],
+    ['04_three_portals', 'Three portals on a bone bridge in the Infernal Depths'],
+    ['05_molten_colossus', 'The Molten Colossus cracks the ground open with lava'],
+    ['06_commander', 'The Frosthold Commander brings up a burst of ice'],
+    ['07_thundrax', 'The Warrior fights Thundrax at the top of the Sky Bridge'],
+    ['08_choose_your_hero', 'Choosing a hero at the campfire: Ranger, Warrior or Mystic'],
+    ['09_meteor_shower', 'The Mystic calls a shower of meteors on a pack of demons'],
+    ['10_red_beams', 'The Runeheart Construct sweeps the arena with red beams'],
+    ['11_ice_crash', 'The Warrior breaks the snow open with Ice Crash'],
+    ['12_bone_bridge', 'The bone bridge to the red portal under the Demon Hold'],
+    ['t1_skill_tree', "The Elementalist's skill tree on a phone"],
+    ['t2_elementalist', 'The Mystic freezes the ground and strikes with lightning'],
+    ['t3_seismic_slam', "The Warrior's Seismic Slam throws up a ring of stone"],
+    ['t4_necromancer', 'The Mystic fights beside raised skeletons and a Bone Golem']
+  ];
   const shots = document.getElementById('shots');
-  if (shots) for (let i = 1; i <= 8; i++) {
-    const im = new Image(); im.alt = 'Runefall screenshot ' + i; im.loading = 'lazy'; im.dataset.zoom = '';
-    im.onerror = () => im.remove(); im.src = 'assets/shots/' + i + '.jpg'; shots.appendChild(im);
-  }
+  if (shots) SHOTS.forEach(([f, alt]) => {
+    const im = new Image(); im.loading = 'lazy'; im.alt = alt; im.dataset.zoom = 'assets/shots/' + f + '.jpg';
+    if (f[0] === 't') im.className = 'tall';
+    im.src = 'assets/shots/' + f + '_s.webp'; shots.appendChild(im);
+  });
 
   // ---------------------------------------------------------------- heroes + skill trees
   const RF = window.RF; if (!RF || !document.getElementById('tree')) return;

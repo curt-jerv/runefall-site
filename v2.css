@@ -23,7 +23,6 @@ h2, h3, .tagline, .btn, .nav a, figcaption { text-shadow: var(--carve); }
 .lede, .flavour, .gallery figcaption small, .beast i, .tome .page p { font-family: "Alegreya", Georgia, serif !important; font-style: italic; font-weight: 400; letter-spacing: 0; }
 .stone, .wrap > .panel { background: none; }
 section { position: relative; }
-.nav { background: linear-gradient(#030303f2, #03030300); }
 
 /* ---------- hero: the title screen ---------- */
 .hero { background: #000 url("assets/img/title_bg.jpg") center 35% / cover no-repeat; }
@@ -40,10 +39,11 @@ section { position: relative; }
 /* ---------- trailer ---------- */
 .trailer { position: relative; aspect-ratio: 16/9; max-width: 1000px; margin: 0 auto; background: #000; box-shadow: 0 20px 60px #000; }
 .trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 1000px; margin: 22px auto 0; }
-.shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; outline: 1px solid #3a2c1c; cursor: zoom-in; filter: brightness(.9); transition: filter .3s; }
-.shots img:hover { filter: brightness(1.05); }
-@media (max-width: 700px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+.shots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; max-width: 1180px; margin: 26px auto 0; }
+.shots img { grid-column: span 4; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; outline: 1px solid #3a2c1c; box-shadow: 0 8px 24px #000; cursor: zoom-in; transition: filter .3s, outline-color .3s; }
+.shots img.tall { grid-column: span 3; aspect-ratio: 2/3; }
+.shots img:hover { filter: brightness(1.12); outline-color: #a37b3f; }
+@media (max-width: 700px) { .shots { gap: 8px; } .shots img, .shots img.tall { grid-column: span 6; } }
 
 /* ---------- heroes + skill trees ---------- */
 .classpick { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
@@ -119,13 +119,6 @@ section { position: relative; }
 .bookband img { width: 100%; filter: drop-shadow(0 18px 40px #000); }
 @media (max-width: 800px) { .bookband { grid-template-columns: 1fr; } }
 
-/* phones: the top bar keeps only the main pages */
-@media (max-width: 760px) {
-  .nav { gap: 12px; padding: 10px 14px; font-size: 11.5px; }
-  .nav .links { gap: 14px; }
-  .nav .links a:not(.pg):not(.keep) { display: none; }
-  .nav .links a.pg, .nav .links a.keep { display: inline; }
-}
 @media (max-width: 600px) {
   .classpick { gap: 6px; flex-wrap: nowrap; }
   .classpick button { min-width: 0; flex: 1; font-size: 13px; letter-spacing: .08em; height: 40px; padding: 0 4px; border-width: 12px; }
@@ -192,11 +185,6 @@ section { position: relative; }
 .loop i { align-self: center; color: #a0503c; font-style: normal; font-size: 26px; }
 @media (max-width: 760px) { .loop i { display: none; } }
 
-/* laptops: ten nav links fit on one line */
-@media (min-width: 761px) and (max-width: 1500px) {
-  .nav { gap: 18px; padding: 12px 20px; }
-  .nav .links { gap: clamp(10px, 1.3vw, 22px); font-size: clamp(11px, 0.95vw, 14px); letter-spacing: .1em; white-space: nowrap; }
-}
 
 /* items page: the armoury of base types */
 .btabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0 26px; }
@@ -266,3 +254,45 @@ section { position: relative; }
 
 /* <button class="btn">: no browser button colour behind the stone picture (it showed white at the corners, Andrew Dec 25) */
 button.btn { background: none; background-color: transparent; border-radius: 0; box-shadow: none; cursor: pointer; appearance: none; -webkit-appearance: none; }
+
+/* ---- the top bar (Dec 29 2026): the game's dark stone with a gold edge, the runestone and the gold lettering ---- */
+.nav { height: 68px; padding: 0 22px; gap: 20px; letter-spacing: .06em; font-size: 13px;
+  background: linear-gradient(#0009, #0003 45%, #000b), #131313 url("assets/ui/stone_big.jpg") center / 620px;
+  border-bottom: 2px solid #80613a; box-shadow: 0 1px 0 #000, 0 3px 0 #17120c, 0 4px 0 #3d2d19, 0 12px 26px #000c, inset 0 -1px 0 #000, inset 0 -2px 0 #ffffff12; }
+.nav::after { content: ""; position: absolute; left: 50%; bottom: -13px; width: 330px; height: 21px; transform: translateX(-50%); pointer-events: none;
+  background: url("assets/ui/line.png") center / contain no-repeat; }
+.nav .brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.nav .mark { width: 46px; height: 46px; filter: drop-shadow(0 0 7px #ff7a1e66) drop-shadow(0 2px 3px #000); transition: filter .25s; }
+.nav .brand:hover .mark { filter: drop-shadow(0 0 11px #ff7a1eaa) drop-shadow(0 2px 3px #000); }
+.nav .word { width: 158px; height: auto; margin-top: 4px; filter: drop-shadow(0 2px 3px #000); }
+.nav .links { align-items: center; gap: clamp(11px, 1.15vw, 20px); white-space: nowrap; }
+.nav .links a:not(.playbtn) { padding: 8px 0; border-bottom: 2px solid transparent; }
+.nav .links a:not(.playbtn):hover { color: #ffe9bd; }
+.nav .links a[aria-current] { color: #ffe9bd; border-bottom-color: #a8472a; }
+.nav .playbtn, .nav .menu { display: grid; place-items: center; height: 46px; box-sizing: border-box; padding: 0 12px; color: #f0d7a4; font: inherit; letter-spacing: .1em; text-transform: uppercase;
+  text-shadow: var(--carve); cursor: pointer; background: none; border: 14px solid transparent; border-image: url("assets/ui/btn.png") 28 fill / 14px stretch; transition: filter .2s; }
+.nav .playbtn:hover, .nav .menu:hover { filter: brightness(1.25); }
+.nav .menu { display: none; margin-left: auto; font-size: 14px; }
+.nav.open .menu { border-image-source: url("assets/ui/btn_down.png"); }
+.nav :focus-visible { outline: 2px solid #e9c98a; outline-offset: 3px; }
+@media (min-width: 1240px) and (max-width: 1439px) {
+  .nav { padding: 0 16px; gap: 16px; font-size: 12px; letter-spacing: .03em; } .nav .word { width: 136px; } .nav .links { gap: clamp(9px, .95vw, 14px); }
+}
+@media (max-width: 1239px) {
+  .nav .menu { display: grid; }
+  .nav .links { display: none; position: absolute; top: calc(100% + 4px); right: 10px; width: min(460px, calc(100vw - 20px)); max-height: calc(100vh - 90px); overflow: auto;
+    grid-template-columns: 1fr 1fr; gap: 0 18px; margin: 0; border: 20px solid transparent; border-image: url("assets/ui/panel.png") 40 fill / 20px stretch; filter: drop-shadow(0 16px 30px #000); }
+  .nav.open .links { display: grid; }
+  .nav .links a:not(.playbtn) { padding: 11px 4px; font-size: 14px; border-bottom: 1px solid #5a452855; }
+  .nav .links a[aria-current] { border-bottom-color: #a8472a; }
+  .nav .playbtn { grid-column: 1 / -1; margin-top: 12px; height: 50px; font-size: 15px; }
+}
+@media (max-width: 600px) {
+  .nav { height: 60px; padding: 0 10px 0 12px; } .nav .mark { width: 42px; height: 42px; } .nav .word { width: 142px; } .nav::after { width: 220px; height: 14px; bottom: -9px; }
+  .nav .links { grid-template-columns: 1fr 1.2fr; gap: 0 12px; } .nav .links a:not(.playbtn) { font-size: 12.5px; letter-spacing: .03em; padding: 12px 2px; }
+  .hero-inner .btn, .cta .btn { white-space: nowrap; min-width: 280px; padding: 0 4px; font-size: 15px; letter-spacing: .08em; } .btn small { letter-spacing: .1em; }
+}
+.hero { grid-template-columns: minmax(0, 1fr); } .hero .logo { width: min(900px, 100%); }
+.tagline, .free-line { text-wrap: balance; }
+.doc { overflow-wrap: anywhere; }
+@media (max-width: 380px) { .treetabs { gap: 0; padding-left: 0; } .treetabs button { letter-spacing: .04em; } }
