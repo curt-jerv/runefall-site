@@ -19,6 +19,7 @@
   const SHOTS = [
     ['01_runeheart', 'The Runeheart Construct rises from the floor in front of the Mystic'],
     ['02_warrior_gear', "The Warrior's gear page, wearing the golden Wayfarer's Vigil set"],
+    ['13_ranger_wolves', 'The Ranger puts an arrow into a wolf in the Dark Forest'],
     ['03_dreadwing', 'Dreadwing breathes fire in the Redridge Crater'],
     ['04_three_portals', 'Three portals on a bone bridge in the Infernal Depths'],
     ['05_molten_colossus', 'The Molten Colossus cracks the ground open with lava'],
@@ -26,7 +27,6 @@
     ['07_thundrax', 'The Warrior fights Thundrax at the top of the Sky Bridge'],
     ['08_choose_your_hero', 'Choosing a hero at the campfire: Ranger, Warrior or Mystic'],
     ['09_meteor_shower', 'The Mystic calls a shower of meteors on a pack of demons'],
-    ['10_red_beams', 'The Runeheart Construct sweeps the arena with red beams'],
     ['11_ice_crash', 'The Warrior breaks the snow open with Ice Crash'],
     ['12_bone_bridge', 'The bone bridge to the red portal under the Demon Hold'],
     ['t1_skill_tree', "The Elementalist's skill tree on a phone"],
