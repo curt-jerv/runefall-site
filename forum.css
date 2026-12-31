@@ -1,0 +1,29 @@
+/* Questions & Feedback (feedback.html) and the owner's page (moderate.html) */
+.forum { max-width: 860px; margin: 0 auto; }
+.forum[hidden], .forum [hidden] { display: none; }
+.fform label { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 4px; }
+.fform input, .fform select, .forum textarea { width: 100%; font: 400 18px/1.5 "Alegreya", Georgia, serif; color: var(--ink); background: #0b0b0c;
+  border: 1px solid #5b4528; box-shadow: 0 0 0 1px #000, inset 0 2px 12px #000; padding: 10px 12px; border-radius: 0; }
+.forum textarea { resize: vertical; display: block; }
+.fform :focus-visible, .forum textarea:focus-visible, .flink:focus-visible { outline: 2px solid #d8a64d; outline-offset: 1px; }
+.fpair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+@media (max-width: 600px) { .fpair { grid-template-columns: 1fr; } }
+.fnote { font: italic 400 16px/1.5 "Alegreya", Georgia, serif; color: var(--ink-dim); margin: 10px 0 0; }
+.fsend { text-align: center; margin-top: 8px; }
+.fsend .btn { background: none; cursor: pointer; } .fsend .btn:disabled { filter: grayscale(.8) brightness(.7); cursor: default; }
+.fsay { min-height: 1.7em; margin: 6px 0 0; text-align: center; color: var(--gold-hi); } .fsay.bad { color: #e0907f; }
+.ftrap { position: absolute; left: -5000px; }
+.topic { border: 1px solid #3a2c1c; box-shadow: 0 0 0 1px #000, 0 10px 30px #000a; background: #0d0d0ff2; padding: 20px 22px 14px; margin: 18px 0; }
+.fhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.fhead b { color: var(--gold-hi); font-weight: 600; overflow-wrap: anywhere; } .fhead time { margin-left: auto; font-size: 13px; color: var(--ink-dim); }
+.fhead .tag { margin: 0; }
+.ftext { font: 400 18.5px/1.55 "Alegreya", Georgia, serif; letter-spacing: 0; margin: 6px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.freply { border-left: 2px solid #3a2c1c; padding-left: 16px; margin: 12px 0 12px 10px; }
+.freply.dev { border-left-color: #a37b3f; }
+.flink { all: unset; cursor: pointer; color: var(--gold-text); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 10px 14px 10px 0; }
+.flink:hover { color: var(--gold-hi); } .flink:disabled { opacity: .5; }
+.frow { display: flex; gap: 12px; } .fto, .fempty { font: italic 400 17px/1.5 "Alegreya", Georgia, serif; color: var(--ink-dim); }
+.fempty { text-align: center; } .topic .fform { margin-top: 12px; } .topic .fform .fpair { grid-template-columns: 1fr; }
+.forum h2 { color: var(--title); }
+.frow { align-items: center; flex-wrap: wrap; } .fhead .freport { padding: 4px 0 4px 6px; font-size: 11px; color: var(--ink-dim); }
+[hidden] { display: none !important; }

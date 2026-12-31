@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions &amp; Feedback — Runefall</title>
+<meta name="theme-color" content="#07080a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=1229">
+<link rel="stylesheet" href="v2.css?v=1231">
+<link rel="stylesheet" href="forum.css?v=1">
+</head>
+<body>
+<header class="nav">
+  <a href="index.html#top" class="brand"><img class="mark" src="assets/img/mark.png" width="46" height="46" alt=""><img class="word" src="assets/img/wordmark.webp" alt="Runefall"></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <div class="links" id="navlinks">
+    <a href="index.html#trailer">Trailer</a>
+    <a href="index.html#heroes">Heroes</a>
+    <a href="index.html#map">World</a>
+    <a href="index.html#runestones">Runestones</a>
+    <a href="index.html#bestiary">Bestiary</a>
+    <a href="index.html#multiplayer">Multiplayer</a>
+    <a href="items.html">Items</a>
+    <a href="crafting.html">Crafting</a>
+    <a href="depths.html">Infernal Depths</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="build.html">Building Runefall</a>
+    <a href="index.html#play" class="playbtn">Play</a>
+  </div>
+</header>
+<script src="nav.js?v=1229"></script>
+<main>
+  <section class="banner" style="background-image:url('assets/art/lakeside_ruins.jpg'); background-position:center 45%">
+    <div class="banner-inner">
+      <div class="kicker">The notice board</div>
+      <h1>Questions &amp; Feedback</h1>
+      <div class="rule"></div>
+      <p class="lede">Ask about the game, say what you think of it, or report something broken. No account needed.</p>
+    </div>
+  </section>
+  <section>
+    <div class="forum" id="closed" hidden><p class="fempty">This page is not open yet. Come back soon.</p></div>
+    <form class="forum kpanel fform" id="write">
+      <div class="fpair">
+        <div><label for="fname">Name (optional)</label><input id="fname" name="name" maxlength="24" autocomplete="off" placeholder="Wanderer"></div>
+        <div><label for="fkind">What is it?</label><select id="fkind" name="kind"><option>Question</option><option>Feedback</option><option>Bug</option></select></div>
+      </div>
+      <label for="ftext">Your post</label><textarea id="ftext" name="text" rows="5" maxlength="2000" required></textarea>
+      <div class="ftrap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="fnote">Your post shows at once, for everyone. Please leave out real names, email addresses and other private details; links are not allowed. The rules are on <a href="conduct.html">Playing with Others</a>, and what is kept is on the <a href="privacy.html#forum">privacy page</a>.</p>
+      <div class="fsend"><button class="btn" type="submit">Send</button></div>
+      <p class="fsay" role="status"></p>
+    </form>
+    <div class="forum" id="topics" aria-live="polite"><p class="fempty">Loading posts...</p></div>
+    <div class="fsend"><button class="btn" id="more" type="button" hidden>Older posts</button></div>
+  </section>
+</main>
+<template id="replyform"><form class="fform">
+  <div class="fpair"><div><label>Name (optional)<input name="name" maxlength="24" autocomplete="off" placeholder="Wanderer"></label></div></div>
+  <label>Your reply<textarea name="text" rows="3" maxlength="2000" required></textarea></label>
+  <div class="ftrap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="flink" type="submit">Send reply</button>
+  <p class="fsay" role="status"></p>
+</form></template>
+<script src="forum.js?v=1"></script>
+<script src="feedback.js?v=1"></script>
+<footer>
+  <img src="assets/img/icon.png" alt="">
+  <nav><a href="index.html">Home</a><a href="build.html">Building Runefall</a><a href="feedback.html">Feedback</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="presskit.html">Press kit</a></nav>
+  <div>© 2026 Runefall. All rights reserved.</div>
+</footer>
+</body>
+</html>

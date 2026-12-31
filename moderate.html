@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum Desk — Runefall</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=1229">
+<link rel="stylesheet" href="v2.css?v=1231">
+<link rel="stylesheet" href="forum.css?v=1">
+</head>
+<body>
+<header class="nav">
+  <a href="index.html#top" class="brand"><img class="mark" src="assets/img/mark.png" width="46" height="46" alt=""><img class="word" src="assets/img/wordmark.webp" alt="Runefall"></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <div class="links" id="navlinks">
+    <a href="index.html#trailer">Trailer</a>
+    <a href="index.html#heroes">Heroes</a>
+    <a href="index.html#map">World</a>
+    <a href="index.html#runestones">Runestones</a>
+    <a href="index.html#bestiary">Bestiary</a>
+    <a href="index.html#multiplayer">Multiplayer</a>
+    <a href="items.html">Items</a>
+    <a href="crafting.html">Crafting</a>
+    <a href="depths.html">Infernal Depths</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="build.html">Building Runefall</a>
+    <a href="index.html#play" class="playbtn">Play</a>
+  </div>
+</header>
+<script src="nav.js?v=1229"></script>
+<main class="doc">
+  <div class="forum">
+  <h1>Forum Desk</h1>
+  <p class="fsay" id="msg" role="status"></p>
+  <button class="flink" id="in" type="button">Sign in with Google</button>
+  <button class="flink" id="out" type="button" hidden>Sign out</button>
+  <div id="desk" hidden>
+    <div class="frow" id="pause"></div>
+    <h2>Reported (<span id="count">0</span>)</h2>
+    <div id="reported"></div>
+    <h2>On the page</h2>
+    <div id="up"></div>
+    <button class="flink" id="older" type="button" hidden>Older posts</button>
+  </div>
+  </div>
+</main>
+<script src="forum.js?v=1"></script>
+<script type="module" src="moderate.js?v=1"></script>
+<footer>
+  <img src="assets/img/icon.png" alt="">
+  <nav><a href="index.html">Home</a><a href="build.html">Building Runefall</a><a href="feedback.html">Feedback</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="presskit.html">Press kit</a></nav>
+  <div>© 2026 Runefall. All rights reserved.</div>
+</footer>
+</body>
+</html>
