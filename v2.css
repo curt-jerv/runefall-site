@@ -296,3 +296,71 @@ button.btn { background: none; background-color: transparent; border-radius: 0; 
 .tagline, .free-line { text-wrap: balance; }
 .doc { overflow-wrap: anywhere; }
 @media (max-width: 380px) { .treetabs { gap: 0; padding-left: 0; } .treetabs button { letter-spacing: .04em; } }
+
+/* ---------- heroes, Jan 1 2027: a full painting a hero, all three trees side by side ---------- */
+.stage { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #0a0908; outline: 1px solid #3b2d1c; box-shadow: 0 20px 60px #000; }
+.stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, #060505f0 0%, #060505a8 20%, transparent 46%), linear-gradient(90deg, #060505a0, transparent 48%), linear-gradient(transparent 92%, #06050588); }
+.stagewords { position: absolute; z-index: 1; left: 34px; bottom: 26px; right: 34px; max-width: 560px; }
+.stagewords h3 { margin: 0; font-size: clamp(36px, 5vw, 62px); line-height: 1.05; color: var(--title); letter-spacing: .06em; }
+.stagewords .res { font-size: 13px; letter-spacing: .2em; color: #d9c8a6; text-transform: uppercase; text-shadow: var(--carve); margin-top: 8px; }
+.stagewords .flavour { font-size: 19px; line-height: 1.45; color: #efe4cb; margin: 8px 0 0; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.stagewords .tag { margin: 0 0 10px; background: #0b0a09cc; }
+.stagepics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
+.stagepics[hidden], .treetabs[hidden], .trees3[hidden] { display: none; }
+.stagepics button { all: unset; cursor: pointer; position: relative; outline: 1px solid #3b2d1c; display: block; }
+.stagepics img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: brightness(.62); transition: filter .2s; }
+.stagepics button:hover img, .stagepics button.on img { filter: none; }
+.stagepics button.on { outline: 2px solid #d8a64d; }
+.stagepics button:focus-visible { outline: 2px solid #fff0cf; }
+.stagepics span { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 5px; font-size: 12px; letter-spacing: .06em; text-align: center; color: #e6d6b4;
+  text-shadow: var(--carve); background: linear-gradient(transparent, #000c); }
+.trees3 { display: grid; grid-template-columns: var(--cols); gap: 12px; margin-top: 28px; }
+.treebox { min-width: 0; }
+.treebox h4 { margin: 0; text-align: center; font-size: 20px; letter-spacing: .08em; color: var(--title); text-shadow: var(--carve); padding: 10px 0 8px;
+  background: #0b0a09; box-shadow: inset 0 0 0 1px #5b4528; }
+.trees3 .treefield { padding: 20px; min-height: 0; }
+.trees3 .treebox:first-child .treefield { padding-left: 58px; }
+.trees3 .rowlv { left: 6px; width: 44px; }
+.trees3 .treebox:not(:first-child) .rowlv { display: none; }
+.trees3 .tree { margin: 0; }
+.treetabs { display: none; }
+.tree-note { text-align: center; }
+@media (max-width: 1000px) {
+  .treetabs:not([hidden]) { display: flex; justify-content: center; margin-top: 22px; padding: 0; }
+  .trees3 { grid-template-columns: 1fr; margin-top: 0; }
+  .treebox { display: none; } .treebox.on { display: block; } .treebox h4 { display: none; }
+  .trees3 .treebox .treefield { padding-left: 58px; } .trees3 .treebox:not(:first-child) .rowlv { display: block; }
+}
+@media (max-width: 700px) {
+  .stage { aspect-ratio: 4 / 5; }
+  .stagewords { left: 18px; right: 18px; bottom: 16px; }
+  .stagewords .flavour { font-size: 17px; line-height: 1.35; } .stagewords .res { font-size: 11px; letter-spacing: .12em; }
+  .stagepics { gap: 6px; } .stagepics span { display: none; }
+  .classpick button { white-space: nowrap; }
+}
+
+/* ---------- the Expedition Map (map.js) ---------- */
+.expedition { max-width: 1180px; margin: 0 auto; background: #0a0706; box-shadow: 0 0 0 1px #000, 0 0 0 3px #5b4528, 0 0 0 5px #000, 0 20px 60px #000; }
+.expedition svg { display: block; width: 100%; height: auto; }
+.expedition text { font-family: "RFCinzel", "Cinzel", serif; font-weight: 600; letter-spacing: .03em; paint-order: stroke; stroke: #000; stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
+.expedition .room.next { cursor: pointer; outline: none; }
+.expedition .ring { opacity: .6; transition: opacity .15s; }
+.expedition .ring.here { opacity: 1; filter: sepia(1) saturate(4) hue-rotate(-8deg); }
+.expedition .room.next:hover .ring, .expedition .room.next:focus-visible .ring { opacity: 1; filter: drop-shadow(0 0 10px #ffe2a8); }
+.expedition .room.next:hover .rim, .expedition .room.next:focus-visible .rim { stroke: #fff0cf; }
+.expedition .cold .sign { opacity: .33; }
+.expedition .lordsign { filter: sepia(1) saturate(1.6) brightness(.82); }
+.expfoot { min-height: 128px; padding: 14px 18px 16px; text-align: center; background: #100c0a url("assets/ui/stone_big.jpg") center / 520px; background-blend-mode: multiply; box-shadow: inset 0 1px 0 #5b4528; font-size: 15px; line-height: 1.5; }
+.expname { font-size: 19px; text-shadow: var(--carve); letter-spacing: .04em; }
+.expdanger { color: #ddd1b6; } .expgain { color: #e9c98a; }
+.exprun { margin-top: 6px; font-size: 13.5px; color: #b6a688; display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: center; align-items: center; }
+.expchoice { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0; }
+.expbtn { all: unset; cursor: pointer; font-family: "RFCinzel", serif; font-size: 15px; padding: 7px 18px; color: #f4e8ce; text-shadow: var(--carve); box-shadow: inset 0 0 0 1px #8a6a3c; background: #17120e; }
+.expbtn.blue { background: #10283f; } .expbtn.red { background: #47120c; }
+.expbtn.plain { font-size: 13px; padding: 2px 10px; }
+.expbtn:hover { filter: brightness(1.3); } .expbtn:focus-visible { outline: 2px solid #fff0cf; }
+.endmore { text-align: center; margin: 24px 0 0; }
+.endmore a { color: var(--gold-hi); }
+@media (max-width: 600px) { .classpick button { white-space: normal; text-align: center; line-height: 1.15; } #expansion .classpick button { font-size: 11.5px; letter-spacing: .04em; } }

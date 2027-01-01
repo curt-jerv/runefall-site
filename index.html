@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cinzel-game.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=1229">
-<link rel="stylesheet" href="v2.css?v=1231">
+<link rel="stylesheet" href="v2.css?v=0101">
 </head>
 <body>
 <header class="nav">
@@ -63,17 +63,15 @@
   <section id="heroes">
     <div class="wrap">
       <div class="title reveal"><div class="kicker">Choose your path</div><h2>Three Heroes, Nine Skill Trees</h2><div class="rule"></div></div>
-      <div class="classpick" id="classpick"></div>
-      <div class="herobox reveal">
-        <div class="portrait"><img id="hero-img" src="assets/heroes/warrior.jpg" alt=""><h3 id="hero-name"></h3></div>
-        <div class="heroinfo">
-          <div class="res" id="hero-res"></div>
-          <p class="flavour" id="hero-text"></p>
-          <div class="treetabs" id="treetabs"></div>
-          <div class="treefield"><div class="tree" id="tree"></div></div>
-          <p class="tree-note">Hover a skill (or tap it on a phone) to read its ranks, just as in the game's skill tree.</p>
-        </div>
-      </div>
+      <div class="heropick reveal" data-heroes="warrior ranger mystic"></div>
+    </div>
+  </section>
+
+  <section id="expansion" class="stone">
+    <div class="wrap">
+      <div class="title reveal"><div class="kicker">Coming soon</div><h2>The Expansion: Three New Heroes</h2><div class="rule"></div></div>
+      <p class="intro reveal">A Shaman, a Bard and a Martial Artist are on their way to Concoris, each with their own weapons, armour and skills.</p>
+      <div class="heropick reveal" data-heroes="shaman bard martial"></div>
     </div>
   </section>
   <div class="skilltip" id="tip"></div>
@@ -149,12 +147,22 @@
     </div>
   </section>
 
+  <section id="endgame">
+    <div class="wrap">
+      <div class="title reveal"><div class="kicker">The endgame</div><h2>The Infernal Depths</h2><div class="rule"></div></div>
+      <p class="intro reveal">Beneath the Demon Hold the descent has no end. Every floor offers three portals, each with its own danger and its own reward,
+        and a Guardian waits on every fifth. This is the Expedition Map from the game: pick your road.</p>
+      <div class="expedition reveal" data-expedition></div>
+      <p class="endmore reveal"><a href="depths.html">Trials, boons and relics: everything about the Infernal Depths</a></p>
+    </div>
+  </section>
+
   <section id="bestiary" class="bestiary">
     <div class="wrap">
       <div class="title reveal"><div class="kicker">Pages from the tome</div><h2>The Bestiary</h2><div class="rule" style="filter:brightness(.6)"></div></div>
       <p class="bintro reveal">Every beast you slay for the first time earns its page in your tome: a hand-inked sketch, where it hunts, how it hits,
         how well it is armoured, and the parts you can cut from it. Over sixty pages wait to be filled. A few of them:</p>
-      <div class="beasts"><div class="beast reveal"><img src="assets/beasts/minotaur.webp" alt="Sketch of the Minotaur" loading="lazy"><b>Minotaur</b><i>Minotaur&#x27;s Lair</i></div><div class="beast reveal"><img src="assets/beasts/windigo.webp" alt="Sketch of the Windigo" loading="lazy"><b>Windigo</b><i>Icy Summit</i></div><div class="beast reveal"><img src="assets/beasts/kraken.webp" alt="Sketch of the The Kraken" loading="lazy"><b>The Kraken</b><i>Sunken Depths</i></div><div class="beast reveal"><img src="assets/beasts/colossus.webp" alt="Sketch of the Molten Colossus" loading="lazy"><b>Molten Colossus</b><i>Heart of the Mountain</i></div><div class="beast reveal"><img src="assets/beasts/mastodon.webp" alt="Sketch of the Woolly Mastodon" loading="lazy"><b>Woolly Mastodon</b><i>Icy Cellar Level 2 (the great frozen cavern)</i></div><div class="beast reveal"><img src="assets/beasts/troll.webp" alt="Sketch of the Troll" loading="lazy"><b>Troll</b><i>Forgotten Tower (cave trolls)</i></div><div class="beast reveal"><img src="assets/beasts/hellhound.webp" alt="Sketch of the Hellhound" loading="lazy"><b>Hellhound</b><i>Corrupted runestones (Withered Crossroads on)</i></div><div class="beast reveal"><img src="assets/beasts/boneknight.webp" alt="Sketch of the Bone Knight" loading="lazy"><b>Bone Knight</b><i>Ancient Ruins</i></div><div class="beast reveal"><img src="assets/beasts/treant.webp" alt="Sketch of the Treant" loading="lazy"><b>Treant</b><i>Lakeside Ruins</i></div><div class="beast reveal"><img src="assets/beasts/judges.webp" alt="Sketch of the The Mountain Judges" loading="lazy"><b>The Mountain Judges</b><i>Mountain Shrine</i></div><div class="beast reveal"><img src="assets/beasts/ignaroth.webp" alt="Sketch of the Ignaroth, the Flameborn" loading="lazy"><b>Ignaroth, the Flameborn</b><i>The top of the Sky Bridge&#x27;s tower of fire</i></div><div class="beast reveal"><img src="assets/beasts/vilethorn.webp" alt="Sketch of the Vilethorn, the Blight Lord" loading="lazy"><b>Vilethorn, the Blight Lord</b><i>The top of the Sky Bridge&#x27;s tower of blight</i></div></div>
+      <div class="beasts"><div class="beast reveal"><img src="assets/beasts/minotaur.webp" alt="Sketch of the Minotaur" loading="lazy"><b>Minotaur</b><i>Minotaur&#x27;s Lair</i></div><div class="beast reveal"><img src="assets/beasts/windigo.webp" alt="Sketch of the Windigo" loading="lazy"><b>Windigo</b><i>Icy Summit</i></div><div class="beast reveal"><img src="assets/beasts/kraken.webp" alt="Sketch of the The Kraken" loading="lazy"><b>The Kraken</b><i>Sunken Depths</i></div><div class="beast reveal"><img src="assets/beasts/colossus.webp" alt="Sketch of the Molten Colossus" loading="lazy"><b>Molten Colossus</b><i>Mountain&#x27;s Core</i></div><div class="beast reveal"><img src="assets/beasts/mastodon.webp" alt="Sketch of the Woolly Mastodon" loading="lazy"><b>Woolly Mastodon</b><i>Icy Cellar Level 2 (the great frozen cavern)</i></div><div class="beast reveal"><img src="assets/beasts/troll.webp" alt="Sketch of the Troll" loading="lazy"><b>Troll</b><i>Forgotten Tower (cave trolls)</i></div><div class="beast reveal"><img src="assets/beasts/hellhound.webp" alt="Sketch of the Hellhound" loading="lazy"><b>Hellhound</b><i>Corrupted runestones (Withered Crossroads on)</i></div><div class="beast reveal"><img src="assets/beasts/boneknight.webp" alt="Sketch of the Bone Knight" loading="lazy"><b>Bone Knight</b><i>Ancient Ruins</i></div><div class="beast reveal"><img src="assets/beasts/treant.webp" alt="Sketch of the Treant" loading="lazy"><b>Treant</b><i>Lakeside Ruins</i></div><div class="beast reveal"><img src="assets/beasts/judges.webp" alt="Sketch of the The Mountain Judges" loading="lazy"><b>The Mountain Judges</b><i>Mountain Shrine</i></div><div class="beast reveal"><img src="assets/beasts/ignaroth.webp" alt="Sketch of the Ignaroth, the Flameborn" loading="lazy"><b>Ignaroth, the Flameborn</b><i>The top of the Sky Bridge&#x27;s tower of fire</i></div><div class="beast reveal"><img src="assets/beasts/vilethorn.webp" alt="Sketch of the Vilethorn, the Blight Lord" loading="lazy"><b>Vilethorn, the Blight Lord</b><i>The top of the Sky Bridge&#x27;s tower of blight</i></div></div>
     </div>
   </section>
 
@@ -212,7 +220,9 @@
 
 <div class="lightbox" id="lightbox"><img alt=""></div>
 
-<script src="data.js"></script>
-<script src="site.js?v=1229b"></script>
+<script src="data.js?v=0101"></script>
+<script src="site.js?v=0101"></script>
+<script src="mapdata.js?v=0101"></script>
+<script src="map.js?v=0101"></script>
 </body>
 </html>
